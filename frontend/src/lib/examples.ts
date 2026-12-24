@@ -117,42 +117,6 @@ loop:
     config: { predictor: 'two_bit' },
   },
   {
-    id: 'nested-loops',
-    title: 'Nested loops',
-    summary: 'A loop inside a loop. Good for comparing the 1-bit and 2-bit predictors.',
-    focus: 'branches',
-    source: `# Outer loop runs the inner loop twice
-    addi x2, x0, 2
-outer:
-    addi x1, x0, 3
-inner:
-    addi x1, x1, -1
-    bne  x1, x0, inner
-    addi x2, x2, -1
-    bne  x2, x0, outer
-`,
-    config: { predictor: 'two_bit' },
-  },
-  {
-    id: 'array-sum',
-    title: 'Array sum',
-    summary: 'Adds four numbers from memory and stores the sum.',
-    focus: 'memory',
-    source: `# Sum M[0..12] and store the result at M[16]
-    addi x1, x0, 0          # pointer
-    addi x2, x0, 4          # elements left
-    addi x3, x0, 0          # sum
-loop:
-    lw   x4, 0(x1)
-    add  x3, x3, x4         # load-use stall every iteration
-    addi x1, x1, 4
-    addi x2, x2, -1
-    bne  x2, x0, loop
-    sw   x3, 16(x0)
-`,
-    config: { initial_memory: { '0': 5, '4': -3, '8': 10, '12': 7 } },
-  },
-  {
     id: 'misprediction',
     title: 'Wrong prediction',
     summary: 'The branch is taken but predicted not taken: ghost instructions and a flush.',
