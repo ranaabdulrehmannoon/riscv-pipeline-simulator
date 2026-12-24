@@ -39,6 +39,27 @@ describe('navigation', () => {
     }
   }, 30_000);
 
+  it('shows the screens as icons while the sidebar is closed', async () => {
+    installFakeBackend();
+    const { user } = renderApp('/');
+    expect(screen.queryByRole('navigation', { name: 'Quick navigation' })).toBeNull();
+
+    await user.click(screen.getByRole('button', { name: 'Hide sidebar' }));
+    const rail = screen.getByRole('navigation', { name: 'Quick navigation' });
+    expect(within(rail).getAllByRole('link')).toHaveLength(6);
+    await user.click(within(rail).getByRole('link', { name: 'Assembly Editor' }));
+    expect(
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: 'Assembly Editor' },
+        { timeout: 10_000 },
+      ),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Show sidebar' }));
+    expect(screen.queryByRole('navigation', { name: 'Quick navigation' })).toBeNull();
+  }, 30_000);
+
   it('shows a not-found screen for unknown routes', () => {
     installFakeBackend();
     renderApp('/nowhere');

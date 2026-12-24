@@ -34,6 +34,34 @@ function Logo() {
   );
 }
 
+/** Shown under the menu button while the sidebar is closed (on wide screens, where it fits). */
+function IconRail() {
+  return (
+    <nav aria-label="Quick navigation" className="fixed top-16 left-3 z-30 hidden lg:block">
+      <ul className="flex flex-col gap-1.5">
+        {NAV_ITEMS.map(({ to, label, icon: Icon, color }) => (
+          <li key={to}>
+            <NavLink
+              to={to}
+              end={to === '/'}
+              aria-label={label}
+              title={label}
+              className={({ isActive }) =>
+                cn(
+                  'flex size-[2.125rem] items-center justify-center rounded-md transition-colors',
+                  isActive ? 'bg-primary/10 ring-primary/40 ring-1' : 'hover:bg-surface-raised',
+                )
+              }
+            >
+              <Icon className={cn('size-5', color)} aria-hidden />
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 export function AppShell({ children }: { children: ReactNode }) {
   const { session } = useSimulation();
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -57,6 +85,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         <Menu className="size-5" aria-hidden />
       </button>
+      {sidebarOpen ? null : <IconRail />}
       <aside
         id="sidebar"
         className={cn(
