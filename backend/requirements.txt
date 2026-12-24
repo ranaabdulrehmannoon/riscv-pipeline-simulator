@@ -1,0 +1,6 @@
+# Runtime dependencies for the FastAPI backend.
+# The simulation engine (app/simulation) uses only the Python standard library.
+fastapi==0.163.1
+uvicorn==0.54.0
+pydantic==2.14.3
+pydantic-settings==2.16.3

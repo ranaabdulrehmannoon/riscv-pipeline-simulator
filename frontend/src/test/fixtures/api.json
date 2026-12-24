@@ -1,0 +1,8737 @@
+{
+ "source": "    addi x1, x0, 2      # loop counter\n    lw   x2, 0(x0)      # x2 = M[0]\nloop:\n    add  x3, x3, x2     # load-use stall on the first iteration\n    addi x1, x1, -1\n    bne  x1, x0, loop   # back edge: Always Not Taken mispredicts it\n    sw   x3, 4(x0)\n",
+ "config": {
+  "predictor": "always_not_taken",
+  "initial_memory": {
+   "0": 5
+  }
+ },
+ "created": {
+  "simulation_id": "a0e1b50556a64606ae5d27a9e3820963",
+  "program": {
+   "instructions": [
+    {
+     "id": 0,
+     "pc": 0,
+     "opcode": "addi",
+     "format": "I",
+     "rd": 1,
+     "rs1": 0,
+     "rs2": null,
+     "imm": 2,
+     "target_label": null,
+     "target_pc": null,
+     "text": "addi x1, x0, 2",
+     "source_text": "addi x1, x0, 2",
+     "line": 1
+    },
+    {
+     "id": 1,
+     "pc": 4,
+     "opcode": "lw",
+     "format": "I",
+     "rd": 2,
+     "rs1": 0,
+     "rs2": null,
+     "imm": 0,
+     "target_label": null,
+     "target_pc": null,
+     "text": "lw x2, 0(x0)",
+     "source_text": "lw   x2, 0(x0)",
+     "line": 2
+    },
+    {
+     "id": 2,
+     "pc": 8,
+     "opcode": "add",
+     "format": "R",
+     "rd": 3,
+     "rs1": 3,
+     "rs2": 2,
+     "imm": null,
+     "target_label": null,
+     "target_pc": null,
+     "text": "add x3, x3, x2",
+     "source_text": "add  x3, x3, x2",
+     "line": 4
+    },
+    {
+     "id": 3,
+     "pc": 12,
+     "opcode": "addi",
+     "format": "I",
+     "rd": 1,
+     "rs1": 1,
+     "rs2": null,
+     "imm": -1,
+     "target_label": null,
+     "target_pc": null,
+     "text": "addi x1, x1, -1",
+     "source_text": "addi x1, x1, -1",
+     "line": 5
+    },
+    {
+     "id": 4,
+     "pc": 16,
+     "opcode": "bne",
+     "format": "B",
+     "rd": null,
+     "rs1": 1,
+     "rs2": 0,
+     "imm": -8,
+     "target_label": "loop",
+     "target_pc": 8,
+     "text": "bne x1, x0, loop",
+     "source_text": "bne  x1, x0, loop",
+     "line": 6
+    },
+    {
+     "id": 5,
+     "pc": 20,
+     "opcode": "sw",
+     "format": "S",
+     "rd": null,
+     "rs1": 0,
+     "rs2": 3,
+     "imm": 4,
+     "target_label": null,
+     "target_pc": null,
+     "text": "sw x3, 4(x0)",
+     "source_text": "sw   x3, 4(x0)",
+     "line": 7
+    }
+   ],
+   "labels": {
+    "loop": 8
+   },
+   "end_pc": 24
+  },
+  "state": {
+   "simulation_id": "a0e1b50556a64606ae5d27a9e3820963",
+   "status": "ready",
+   "cycle": 0,
+   "finished": false,
+   "config": {
+    "forwarding": true,
+    "predictor": "always_not_taken",
+    "predictor_initial_state": null,
+    "predictor_index_bits": null,
+    "branch_resolution_stage": "EX",
+    "max_cycles": 5000,
+    "data_memory_size": 4096,
+    "initial_registers": {},
+    "initial_memory": {
+     "0": 5
+    }
+   },
+   "history": {
+    "first_cycle": 0,
+    "last_cycle": 0
+   },
+   "snapshot": {
+    "cycle": 0,
+    "status": "ready",
+    "fetch_pc": 0,
+    "next_pc": 0,
+    "stages": [
+     {
+      "stage": "IF",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "ID",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "EX",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "MEM",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "WB",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     }
+    ],
+    "pipeline_registers": {
+     "if_id": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     },
+     "id_ex": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     },
+     "ex_mem": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     },
+     "mem_wb": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     }
+    },
+    "held_fetch_seq": null,
+    "registers": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "memory": [
+     {
+      "address": 0,
+      "value": 5
+     }
+    ],
+    "predictor": {
+     "kind": "always_not_taken",
+     "initial_state": null,
+     "index_bits": null,
+     "entries": []
+    },
+    "events": []
+   },
+   "metrics": {
+    "total_cycles": 0,
+    "retired_instructions": 0,
+    "cpi": null,
+    "ipc": null,
+    "steady_state_cpi": null,
+    "data_hazard_stalls": 0,
+    "load_use_stalls": 0,
+    "wrong_path_stalls": 0,
+    "control_hazard_stalls": 0,
+    "branch_recovery_cycles": 0,
+    "bubble_count": 0,
+    "branch_count": 0,
+    "taken_branches": 0,
+    "correct_predictions": 0,
+    "incorrect_predictions": 0,
+    "prediction_accuracy": null,
+    "redirects": 0,
+    "wrong_path_instructions_squashed": 0,
+    "forwards_ex_mem_to_ex": 0,
+    "forwards_mem_wb_to_ex": 0,
+    "forwards_ex_mem_to_id": 0,
+    "partial": true
+   },
+   "reference_match": null
+  }
+ },
+ "steps": [
+  {
+   "cycles_executed": 1,
+   "stop_reason": "cycle_budget",
+   "state": {
+    "simulation_id": "a0e1b50556a64606ae5d27a9e3820963",
+    "status": "running",
+    "cycle": 1,
+    "finished": false,
+    "config": {
+     "forwarding": true,
+     "predictor": "always_not_taken",
+     "predictor_initial_state": null,
+     "predictor_index_bits": null,
+     "branch_resolution_stage": "EX",
+     "max_cycles": 5000,
+     "data_memory_size": 4096,
+     "initial_registers": {},
+     "initial_memory": {
+      "0": 5
+     }
+    },
+    "history": {
+     "first_cycle": 0,
+     "last_cycle": 1
+    },
+    "snapshot": {
+     "cycle": 1,
+     "status": "running",
+     "fetch_pc": 0,
+     "next_pc": 4,
+     "stages": [
+      {
+       "stage": "IF",
+       "kind": "instruction",
+       "seq": 0,
+       "instruction_id": 0,
+       "pc": 0,
+       "text": "addi x1, x0, 2",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "ID",
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "EX",
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "MEM",
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "WB",
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": null,
+       "speculative": false
+      }
+     ],
+     "pipeline_registers": {
+      "if_id": {
+       "kind": "instruction",
+       "seq": 0,
+       "instruction_id": 0,
+       "text": "addi x1, x0, 2",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "pc": 0,
+        "predicted_next_pc": 4,
+        "predicted_taken": null
+       }
+      },
+      "id_ex": {
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {}
+      },
+      "ex_mem": {
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {}
+      },
+      "mem_wb": {
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {}
+      }
+     },
+     "held_fetch_seq": null,
+     "registers": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "memory": [
+      {
+       "address": 0,
+       "value": 5
+      }
+     ],
+     "predictor": {
+      "kind": "always_not_taken",
+      "initial_state": null,
+      "index_bits": null,
+      "entries": []
+     },
+     "events": [
+      {
+       "cycle": 1,
+       "explanation": "'addi x1, x0, 2' is fetched from address 0x0000.",
+       "type": "fetch",
+       "seq": 0,
+       "pc": 0,
+       "instruction_id": 0
+      }
+     ]
+    },
+    "metrics": {
+     "total_cycles": 1,
+     "retired_instructions": 0,
+     "cpi": null,
+     "ipc": 0.0,
+     "steady_state_cpi": null,
+     "data_hazard_stalls": 0,
+     "load_use_stalls": 0,
+     "wrong_path_stalls": 0,
+     "control_hazard_stalls": 0,
+     "branch_recovery_cycles": 0,
+     "bubble_count": 0,
+     "branch_count": 0,
+     "taken_branches": 0,
+     "correct_predictions": 0,
+     "incorrect_predictions": 0,
+     "prediction_accuracy": null,
+     "redirects": 0,
+     "wrong_path_instructions_squashed": 0,
+     "forwards_ex_mem_to_ex": 0,
+     "forwards_mem_wb_to_ex": 0,
+     "forwards_ex_mem_to_id": 0,
+     "partial": true
+    },
+    "reference_match": null
+   }
+  },
+  {
+   "cycles_executed": 1,
+   "stop_reason": "cycle_budget",
+   "state": {
+    "simulation_id": "a0e1b50556a64606ae5d27a9e3820963",
+    "status": "running",
+    "cycle": 2,
+    "finished": false,
+    "config": {
+     "forwarding": true,
+     "predictor": "always_not_taken",
+     "predictor_initial_state": null,
+     "predictor_index_bits": null,
+     "branch_resolution_stage": "EX",
+     "max_cycles": 5000,
+     "data_memory_size": 4096,
+     "initial_registers": {},
+     "initial_memory": {
+      "0": 5
+     }
+    },
+    "history": {
+     "first_cycle": 0,
+     "last_cycle": 2
+    },
+    "snapshot": {
+     "cycle": 2,
+     "status": "running",
+     "fetch_pc": 4,
+     "next_pc": 8,
+     "stages": [
+      {
+       "stage": "IF",
+       "kind": "instruction",
+       "seq": 1,
+       "instruction_id": 1,
+       "pc": 4,
+       "text": "lw x2, 0(x0)",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "ID",
+       "kind": "instruction",
+       "seq": 0,
+       "instruction_id": 0,
+       "pc": 0,
+       "text": "addi x1, x0, 2",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "EX",
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "MEM",
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "WB",
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": null,
+       "speculative": false
+      }
+     ],
+     "pipeline_registers": {
+      "if_id": {
+       "kind": "instruction",
+       "seq": 1,
+       "instruction_id": 1,
+       "text": "lw x2, 0(x0)",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "pc": 4,
+        "predicted_next_pc": 8,
+        "predicted_taken": null
+       }
+      },
+      "id_ex": {
+       "kind": "instruction",
+       "seq": 0,
+       "instruction_id": 0,
+       "text": "addi x1, x0, 2",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "rs1_value": 0,
+        "rs2_value": 0,
+        "branch_taken": null
+       }
+      },
+      "ex_mem": {
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {}
+      },
+      "mem_wb": {
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {}
+      }
+     },
+     "held_fetch_seq": null,
+     "registers": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "memory": [
+      {
+       "address": 0,
+       "value": 5
+      }
+     ],
+     "predictor": {
+      "kind": "always_not_taken",
+      "initial_state": null,
+      "index_bits": null,
+      "entries": []
+     },
+     "events": [
+      {
+       "cycle": 2,
+       "explanation": "'lw x2, 0(x0)' is fetched from address 0x0004.",
+       "type": "fetch",
+       "seq": 1,
+       "pc": 4,
+       "instruction_id": 1
+      }
+     ]
+    },
+    "metrics": {
+     "total_cycles": 2,
+     "retired_instructions": 0,
+     "cpi": null,
+     "ipc": 0.0,
+     "steady_state_cpi": null,
+     "data_hazard_stalls": 0,
+     "load_use_stalls": 0,
+     "wrong_path_stalls": 0,
+     "control_hazard_stalls": 0,
+     "branch_recovery_cycles": 0,
+     "bubble_count": 0,
+     "branch_count": 0,
+     "taken_branches": 0,
+     "correct_predictions": 0,
+     "incorrect_predictions": 0,
+     "prediction_accuracy": null,
+     "redirects": 0,
+     "wrong_path_instructions_squashed": 0,
+     "forwards_ex_mem_to_ex": 0,
+     "forwards_mem_wb_to_ex": 0,
+     "forwards_ex_mem_to_id": 0,
+     "partial": true
+    },
+    "reference_match": null
+   }
+  },
+  {
+   "cycles_executed": 1,
+   "stop_reason": "cycle_budget",
+   "state": {
+    "simulation_id": "a0e1b50556a64606ae5d27a9e3820963",
+    "status": "running",
+    "cycle": 3,
+    "finished": false,
+    "config": {
+     "forwarding": true,
+     "predictor": "always_not_taken",
+     "predictor_initial_state": null,
+     "predictor_index_bits": null,
+     "branch_resolution_stage": "EX",
+     "max_cycles": 5000,
+     "data_memory_size": 4096,
+     "initial_registers": {},
+     "initial_memory": {
+      "0": 5
+     }
+    },
+    "history": {
+     "first_cycle": 0,
+     "last_cycle": 3
+    },
+    "snapshot": {
+     "cycle": 3,
+     "status": "running",
+     "fetch_pc": 8,
+     "next_pc": 12,
+     "stages": [
+      {
+       "stage": "IF",
+       "kind": "instruction",
+       "seq": 2,
+       "instruction_id": 2,
+       "pc": 8,
+       "text": "add x3, x3, x2",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "ID",
+       "kind": "instruction",
+       "seq": 1,
+       "instruction_id": 1,
+       "pc": 4,
+       "text": "lw x2, 0(x0)",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "EX",
+       "kind": "instruction",
+       "seq": 0,
+       "instruction_id": 0,
+       "pc": 0,
+       "text": "addi x1, x0, 2",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "MEM",
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "WB",
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": null,
+       "speculative": false
+      }
+     ],
+     "pipeline_registers": {
+      "if_id": {
+       "kind": "instruction",
+       "seq": 2,
+       "instruction_id": 2,
+       "text": "add x3, x3, x2",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "pc": 8,
+        "predicted_next_pc": 12,
+        "predicted_taken": null
+       }
+      },
+      "id_ex": {
+       "kind": "instruction",
+       "seq": 1,
+       "instruction_id": 1,
+       "text": "lw x2, 0(x0)",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "rs1_value": 0,
+        "rs2_value": 0,
+        "branch_taken": null
+       }
+      },
+      "ex_mem": {
+       "kind": "instruction",
+       "seq": 0,
+       "instruction_id": 0,
+       "text": "addi x1, x0, 2",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "alu_result": 2,
+        "store_value": 0,
+        "branch_taken": null
+       }
+      },
+      "mem_wb": {
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {}
+      }
+     },
+     "held_fetch_seq": null,
+     "registers": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "memory": [
+      {
+       "address": 0,
+       "value": 5
+      }
+     ],
+     "predictor": {
+      "kind": "always_not_taken",
+      "initial_state": null,
+      "index_bits": null,
+      "entries": []
+     },
+     "events": [
+      {
+       "cycle": 3,
+       "explanation": "'add x3, x3, x2' is fetched from address 0x0008.",
+       "type": "fetch",
+       "seq": 2,
+       "pc": 8,
+       "instruction_id": 2
+      }
+     ]
+    },
+    "metrics": {
+     "total_cycles": 3,
+     "retired_instructions": 0,
+     "cpi": null,
+     "ipc": 0.0,
+     "steady_state_cpi": null,
+     "data_hazard_stalls": 0,
+     "load_use_stalls": 0,
+     "wrong_path_stalls": 0,
+     "control_hazard_stalls": 0,
+     "branch_recovery_cycles": 0,
+     "bubble_count": 0,
+     "branch_count": 0,
+     "taken_branches": 0,
+     "correct_predictions": 0,
+     "incorrect_predictions": 0,
+     "prediction_accuracy": null,
+     "redirects": 0,
+     "wrong_path_instructions_squashed": 0,
+     "forwards_ex_mem_to_ex": 0,
+     "forwards_mem_wb_to_ex": 0,
+     "forwards_ex_mem_to_id": 0,
+     "partial": true
+    },
+    "reference_match": null
+   }
+  },
+  {
+   "cycles_executed": 1,
+   "stop_reason": "cycle_budget",
+   "state": {
+    "simulation_id": "a0e1b50556a64606ae5d27a9e3820963",
+    "status": "running",
+    "cycle": 4,
+    "finished": false,
+    "config": {
+     "forwarding": true,
+     "predictor": "always_not_taken",
+     "predictor_initial_state": null,
+     "predictor_index_bits": null,
+     "branch_resolution_stage": "EX",
+     "max_cycles": 5000,
+     "data_memory_size": 4096,
+     "initial_registers": {},
+     "initial_memory": {
+      "0": 5
+     }
+    },
+    "history": {
+     "first_cycle": 0,
+     "last_cycle": 4
+    },
+    "snapshot": {
+     "cycle": 4,
+     "status": "running",
+     "fetch_pc": 12,
+     "next_pc": 12,
+     "stages": [
+      {
+       "stage": "IF",
+       "kind": "instruction",
+       "seq": 3,
+       "instruction_id": 3,
+       "pc": 12,
+       "text": "addi x1, x1, -1",
+       "status": "stalled",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "ID",
+       "kind": "instruction",
+       "seq": 2,
+       "instruction_id": 2,
+       "pc": 8,
+       "text": "add x3, x3, x2",
+       "status": "stalled",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "EX",
+       "kind": "instruction",
+       "seq": 1,
+       "instruction_id": 1,
+       "pc": 4,
+       "text": "lw x2, 0(x0)",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "MEM",
+       "kind": "instruction",
+       "seq": 0,
+       "instruction_id": 0,
+       "pc": 0,
+       "text": "addi x1, x0, 2",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "WB",
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": null,
+       "speculative": false
+      }
+     ],
+     "pipeline_registers": {
+      "if_id": {
+       "kind": "instruction",
+       "seq": 2,
+       "instruction_id": 2,
+       "text": "add x3, x3, x2",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "pc": 8,
+        "predicted_next_pc": 12,
+        "predicted_taken": null
+       }
+      },
+      "id_ex": {
+       "kind": "bubble",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": "stall",
+       "cause_seq": 2,
+       "fields": {}
+      },
+      "ex_mem": {
+       "kind": "instruction",
+       "seq": 1,
+       "instruction_id": 1,
+       "text": "lw x2, 0(x0)",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "alu_result": 0,
+        "store_value": 0,
+        "branch_taken": null
+       }
+      },
+      "mem_wb": {
+       "kind": "instruction",
+       "seq": 0,
+       "instruction_id": 0,
+       "text": "addi x1, x0, 2",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "value": 2
+       }
+      }
+     },
+     "held_fetch_seq": 3,
+     "registers": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "memory": [
+      {
+       "address": 0,
+       "value": 5
+      }
+     ],
+     "predictor": {
+      "kind": "always_not_taken",
+      "initial_state": null,
+      "index_bits": null,
+      "entries": []
+     },
+     "events": [
+      {
+       "cycle": 4,
+       "explanation": "Load-use data hazard: 'add x3, x3, x2' needs x2, but the load 'lw x2, 0(x0)' has not read the memory yet. Solution: stall.",
+       "type": "hazard",
+       "kind": "load_use",
+       "consumer_seq": 2,
+       "producer_seq": 1,
+       "registers": [
+        2
+       ],
+       "producer_stage": "EX",
+       "resolution": "stall",
+       "forward_path": null
+      },
+      {
+       "cycle": 4,
+       "explanation": "Stall: 'add x3, x3, x2' needs x2, but the load 'lw x2, 0(x0)' is still in EX. The data comes from memory at the end of MEM, so a stall is needed even with forwarding. PC and IF/ID do not change, and a nop (bubble) goes into EX. Stall cycles left: 1.",
+       "type": "stall",
+       "consumer_seq": 2,
+       "producer_seq": 1,
+       "registers": [
+        2
+       ],
+       "producer_stage": "EX",
+       "producer_is_load": true,
+       "reason": "load_use",
+       "remaining_cycles": 1,
+       "held_seqs": [
+        2,
+        3
+       ],
+       "held_registers": [
+        "PC",
+        "IF/ID"
+       ],
+       "bubble_inserted_into": "ID/EX"
+      },
+      {
+       "cycle": 4,
+       "explanation": "'addi x1, x1, -1' is fetched from address 0x000C.",
+       "type": "fetch",
+       "seq": 3,
+       "pc": 12,
+       "instruction_id": 3
+      }
+     ]
+    },
+    "metrics": {
+     "total_cycles": 4,
+     "retired_instructions": 0,
+     "cpi": null,
+     "ipc": 0.0,
+     "steady_state_cpi": null,
+     "data_hazard_stalls": 1,
+     "load_use_stalls": 1,
+     "wrong_path_stalls": 0,
+     "control_hazard_stalls": 0,
+     "branch_recovery_cycles": 0,
+     "bubble_count": 1,
+     "branch_count": 0,
+     "taken_branches": 0,
+     "correct_predictions": 0,
+     "incorrect_predictions": 0,
+     "prediction_accuracy": null,
+     "redirects": 0,
+     "wrong_path_instructions_squashed": 0,
+     "forwards_ex_mem_to_ex": 0,
+     "forwards_mem_wb_to_ex": 0,
+     "forwards_ex_mem_to_id": 0,
+     "partial": true
+    },
+    "reference_match": null
+   }
+  },
+  {
+   "cycles_executed": 1,
+   "stop_reason": "cycle_budget",
+   "state": {
+    "simulation_id": "a0e1b50556a64606ae5d27a9e3820963",
+    "status": "running",
+    "cycle": 5,
+    "finished": false,
+    "config": {
+     "forwarding": true,
+     "predictor": "always_not_taken",
+     "predictor_initial_state": null,
+     "predictor_index_bits": null,
+     "branch_resolution_stage": "EX",
+     "max_cycles": 5000,
+     "data_memory_size": 4096,
+     "initial_registers": {},
+     "initial_memory": {
+      "0": 5
+     }
+    },
+    "history": {
+     "first_cycle": 0,
+     "last_cycle": 5
+    },
+    "snapshot": {
+     "cycle": 5,
+     "status": "running",
+     "fetch_pc": 12,
+     "next_pc": 16,
+     "stages": [
+      {
+       "stage": "IF",
+       "kind": "instruction",
+       "seq": 3,
+       "instruction_id": 3,
+       "pc": 12,
+       "text": "addi x1, x1, -1",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "ID",
+       "kind": "instruction",
+       "seq": 2,
+       "instruction_id": 2,
+       "pc": 8,
+       "text": "add x3, x3, x2",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "EX",
+       "kind": "bubble",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": "stall",
+       "speculative": false
+      },
+      {
+       "stage": "MEM",
+       "kind": "instruction",
+       "seq": 1,
+       "instruction_id": 1,
+       "pc": 4,
+       "text": "lw x2, 0(x0)",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "WB",
+       "kind": "instruction",
+       "seq": 0,
+       "instruction_id": 0,
+       "pc": 0,
+       "text": "addi x1, x0, 2",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      }
+     ],
+     "pipeline_registers": {
+      "if_id": {
+       "kind": "instruction",
+       "seq": 3,
+       "instruction_id": 3,
+       "text": "addi x1, x1, -1",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "pc": 12,
+        "predicted_next_pc": 16,
+        "predicted_taken": null
+       }
+      },
+      "id_ex": {
+       "kind": "instruction",
+       "seq": 2,
+       "instruction_id": 2,
+       "text": "add x3, x3, x2",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "rs1_value": 0,
+        "rs2_value": 0,
+        "branch_taken": null
+       }
+      },
+      "ex_mem": {
+       "kind": "bubble",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": "stall",
+       "cause_seq": 2,
+       "fields": {}
+      },
+      "mem_wb": {
+       "kind": "instruction",
+       "seq": 1,
+       "instruction_id": 1,
+       "text": "lw x2, 0(x0)",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "value": 5
+       }
+      }
+     },
+     "held_fetch_seq": null,
+     "registers": [
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "memory": [
+      {
+       "address": 0,
+       "value": 5
+      }
+     ],
+     "predictor": {
+      "kind": "always_not_taken",
+      "initial_state": null,
+      "index_bits": null,
+      "entries": []
+     },
+     "events": [
+      {
+       "cycle": 5,
+       "explanation": "'addi x1, x0, 2' writes x1 = 2 (it was 0).",
+       "type": "register_write",
+       "seq": 0,
+       "register": 1,
+       "old": 0,
+       "new": 2,
+       "discarded": false
+      },
+      {
+       "cycle": 5,
+       "explanation": "'addi x1, x0, 2' is finished.",
+       "type": "retire",
+       "seq": 0,
+       "instruction_id": 0
+      },
+      {
+       "cycle": 5,
+       "explanation": "'lw x2, 0(x0)' reads 5 from memory address 0x0000.",
+       "type": "memory_read",
+       "seq": 1,
+       "address": 0,
+       "value": 5
+      },
+      {
+       "cycle": 5,
+       "explanation": "Data hazard: 'add x3, x3, x2' needs x2, but 'lw x2, 0(x0)' has not written it to the registers yet. Solution: forward from WB to EX in the next cycle.",
+       "type": "hazard",
+       "kind": "mem_dependency",
+       "consumer_seq": 2,
+       "producer_seq": 1,
+       "registers": [
+        2
+       ],
+       "producer_stage": "MEM",
+       "resolution": "forward",
+       "forward_path": "MEM/WB->EX"
+      }
+     ]
+    },
+    "metrics": {
+     "total_cycles": 5,
+     "retired_instructions": 1,
+     "cpi": 5.0,
+     "ipc": 0.2,
+     "steady_state_cpi": 1.0,
+     "data_hazard_stalls": 1,
+     "load_use_stalls": 1,
+     "wrong_path_stalls": 0,
+     "control_hazard_stalls": 0,
+     "branch_recovery_cycles": 0,
+     "bubble_count": 1,
+     "branch_count": 0,
+     "taken_branches": 0,
+     "correct_predictions": 0,
+     "incorrect_predictions": 0,
+     "prediction_accuracy": null,
+     "redirects": 0,
+     "wrong_path_instructions_squashed": 0,
+     "forwards_ex_mem_to_ex": 0,
+     "forwards_mem_wb_to_ex": 0,
+     "forwards_ex_mem_to_id": 0,
+     "partial": true
+    },
+    "reference_match": null
+   }
+  },
+  {
+   "cycles_executed": 1,
+   "stop_reason": "cycle_budget",
+   "state": {
+    "simulation_id": "a0e1b50556a64606ae5d27a9e3820963",
+    "status": "running",
+    "cycle": 6,
+    "finished": false,
+    "config": {
+     "forwarding": true,
+     "predictor": "always_not_taken",
+     "predictor_initial_state": null,
+     "predictor_index_bits": null,
+     "branch_resolution_stage": "EX",
+     "max_cycles": 5000,
+     "data_memory_size": 4096,
+     "initial_registers": {},
+     "initial_memory": {
+      "0": 5
+     }
+    },
+    "history": {
+     "first_cycle": 0,
+     "last_cycle": 6
+    },
+    "snapshot": {
+     "cycle": 6,
+     "status": "running",
+     "fetch_pc": 16,
+     "next_pc": 20,
+     "stages": [
+      {
+       "stage": "IF",
+       "kind": "instruction",
+       "seq": 4,
+       "instruction_id": 4,
+       "pc": 16,
+       "text": "bne x1, x0, loop",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "ID",
+       "kind": "instruction",
+       "seq": 3,
+       "instruction_id": 3,
+       "pc": 12,
+       "text": "addi x1, x1, -1",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "EX",
+       "kind": "instruction",
+       "seq": 2,
+       "instruction_id": 2,
+       "pc": 8,
+       "text": "add x3, x3, x2",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "MEM",
+       "kind": "bubble",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": "stall",
+       "speculative": false
+      },
+      {
+       "stage": "WB",
+       "kind": "instruction",
+       "seq": 1,
+       "instruction_id": 1,
+       "pc": 4,
+       "text": "lw x2, 0(x0)",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      }
+     ],
+     "pipeline_registers": {
+      "if_id": {
+       "kind": "instruction",
+       "seq": 4,
+       "instruction_id": 4,
+       "text": "bne x1, x0, loop",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "pc": 16,
+        "predicted_next_pc": 20,
+        "predicted_taken": false
+       }
+      },
+      "id_ex": {
+       "kind": "instruction",
+       "seq": 3,
+       "instruction_id": 3,
+       "text": "addi x1, x1, -1",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "rs1_value": 2,
+        "rs2_value": 0,
+        "branch_taken": null
+       }
+      },
+      "ex_mem": {
+       "kind": "instruction",
+       "seq": 2,
+       "instruction_id": 2,
+       "text": "add x3, x3, x2",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "alu_result": 5,
+        "store_value": 0,
+        "branch_taken": null
+       }
+      },
+      "mem_wb": {
+       "kind": "bubble",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": "stall",
+       "cause_seq": 2,
+       "fields": {}
+      }
+     },
+     "held_fetch_seq": null,
+     "registers": [
+      0,
+      2,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "memory": [
+      {
+       "address": 0,
+       "value": 5
+      }
+     ],
+     "predictor": {
+      "kind": "always_not_taken",
+      "initial_state": null,
+      "index_bits": null,
+      "entries": []
+     },
+     "events": [
+      {
+       "cycle": 6,
+       "explanation": "'lw x2, 0(x0)' writes x2 = 5 (it was 0).",
+       "type": "register_write",
+       "seq": 1,
+       "register": 2,
+       "old": 0,
+       "new": 5,
+       "discarded": false
+      },
+      {
+       "cycle": 6,
+       "explanation": "'lw x2, 0(x0)' is finished.",
+       "type": "retire",
+       "seq": 1,
+       "instruction_id": 1
+      },
+      {
+       "cycle": 6,
+       "explanation": "Forward from WB to EX: 'add x3, x3, x2' gets x2 = 5 directly from 'lw x2, 0(x0)', before it is written to the registers. No need to wait.",
+       "type": "forward",
+       "consumer_seq": 2,
+       "producer_seq": 1,
+       "register": 2,
+       "operand": "rs2",
+       "value": 5,
+       "path": "MEM/WB->EX"
+      },
+      {
+       "cycle": 6,
+       "explanation": "'bne x1, x0, loop' is fetched from address 0x0010.",
+       "type": "fetch",
+       "seq": 4,
+       "pc": 16,
+       "instruction_id": 4
+      },
+      {
+       "cycle": 6,
+       "explanation": "Prediction for 'bne x1, x0, loop': NOT TAKEN, because this predictor always gives the same answer. The next fetch is from 0x0014.",
+       "type": "branch_predicted",
+       "seq": 4,
+       "pc": 16,
+       "predictor": "always_not_taken",
+       "state": null,
+       "seen": true,
+       "predicted_taken": false,
+       "target_pc": 8,
+       "predicted_next_pc": 20
+      }
+     ]
+    },
+    "metrics": {
+     "total_cycles": 6,
+     "retired_instructions": 2,
+     "cpi": 3.0,
+     "ipc": 0.3333333333333333,
+     "steady_state_cpi": 1.0,
+     "data_hazard_stalls": 1,
+     "load_use_stalls": 1,
+     "wrong_path_stalls": 0,
+     "control_hazard_stalls": 0,
+     "branch_recovery_cycles": 0,
+     "bubble_count": 1,
+     "branch_count": 0,
+     "taken_branches": 0,
+     "correct_predictions": 0,
+     "incorrect_predictions": 0,
+     "prediction_accuracy": null,
+     "redirects": 0,
+     "wrong_path_instructions_squashed": 0,
+     "forwards_ex_mem_to_ex": 0,
+     "forwards_mem_wb_to_ex": 1,
+     "forwards_ex_mem_to_id": 0,
+     "partial": true
+    },
+    "reference_match": null
+   }
+  },
+  {
+   "cycles_executed": 1,
+   "stop_reason": "cycle_budget",
+   "state": {
+    "simulation_id": "a0e1b50556a64606ae5d27a9e3820963",
+    "status": "draining",
+    "cycle": 7,
+    "finished": false,
+    "config": {
+     "forwarding": true,
+     "predictor": "always_not_taken",
+     "predictor_initial_state": null,
+     "predictor_index_bits": null,
+     "branch_resolution_stage": "EX",
+     "max_cycles": 5000,
+     "data_memory_size": 4096,
+     "initial_registers": {},
+     "initial_memory": {
+      "0": 5
+     }
+    },
+    "history": {
+     "first_cycle": 0,
+     "last_cycle": 7
+    },
+    "snapshot": {
+     "cycle": 7,
+     "status": "draining",
+     "fetch_pc": 20,
+     "next_pc": 24,
+     "stages": [
+      {
+       "stage": "IF",
+       "kind": "instruction",
+       "seq": 5,
+       "instruction_id": 5,
+       "pc": 20,
+       "text": "sw x3, 4(x0)",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": true
+      },
+      {
+       "stage": "ID",
+       "kind": "instruction",
+       "seq": 4,
+       "instruction_id": 4,
+       "pc": 16,
+       "text": "bne x1, x0, loop",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "EX",
+       "kind": "instruction",
+       "seq": 3,
+       "instruction_id": 3,
+       "pc": 12,
+       "text": "addi x1, x1, -1",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "MEM",
+       "kind": "instruction",
+       "seq": 2,
+       "instruction_id": 2,
+       "pc": 8,
+       "text": "add x3, x3, x2",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "WB",
+       "kind": "bubble",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": "stall",
+       "speculative": false
+      }
+     ],
+     "pipeline_registers": {
+      "if_id": {
+       "kind": "instruction",
+       "seq": 5,
+       "instruction_id": 5,
+       "text": "sw x3, 4(x0)",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "pc": 20,
+        "predicted_next_pc": 24,
+        "predicted_taken": null
+       }
+      },
+      "id_ex": {
+       "kind": "instruction",
+       "seq": 4,
+       "instruction_id": 4,
+       "text": "bne x1, x0, loop",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "rs1_value": 2,
+        "rs2_value": 0,
+        "branch_taken": null
+       }
+      },
+      "ex_mem": {
+       "kind": "instruction",
+       "seq": 3,
+       "instruction_id": 3,
+       "text": "addi x1, x1, -1",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "alu_result": 1,
+        "store_value": 0,
+        "branch_taken": null
+       }
+      },
+      "mem_wb": {
+       "kind": "instruction",
+       "seq": 2,
+       "instruction_id": 2,
+       "text": "add x3, x3, x2",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "value": 5
+       }
+      }
+     },
+     "held_fetch_seq": null,
+     "registers": [
+      0,
+      2,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "memory": [
+      {
+       "address": 0,
+       "value": 5
+      }
+     ],
+     "predictor": {
+      "kind": "always_not_taken",
+      "initial_state": null,
+      "index_bits": null,
+      "entries": []
+     },
+     "events": [
+      {
+       "cycle": 7,
+       "explanation": "Data hazard: 'bne x1, x0, loop' needs x1, but 'addi x1, x1, -1' has not written it to the registers yet. Solution: forward from MEM to EX in the next cycle.",
+       "type": "hazard",
+       "kind": "ex_dependency",
+       "consumer_seq": 4,
+       "producer_seq": 3,
+       "registers": [
+        1
+       ],
+       "producer_stage": "EX",
+       "resolution": "forward",
+       "forward_path": "EX/MEM->EX"
+      },
+      {
+       "cycle": 7,
+       "explanation": "'sw x3, 4(x0)' is fetched from address 0x0014.",
+       "type": "fetch",
+       "seq": 5,
+       "pc": 20,
+       "instruction_id": 5
+      }
+     ]
+    },
+    "metrics": {
+     "total_cycles": 7,
+     "retired_instructions": 2,
+     "cpi": 3.5,
+     "ipc": 0.2857142857142857,
+     "steady_state_cpi": 1.5,
+     "data_hazard_stalls": 1,
+     "load_use_stalls": 1,
+     "wrong_path_stalls": 0,
+     "control_hazard_stalls": 0,
+     "branch_recovery_cycles": 0,
+     "bubble_count": 1,
+     "branch_count": 0,
+     "taken_branches": 0,
+     "correct_predictions": 0,
+     "incorrect_predictions": 0,
+     "prediction_accuracy": null,
+     "redirects": 0,
+     "wrong_path_instructions_squashed": 0,
+     "forwards_ex_mem_to_ex": 0,
+     "forwards_mem_wb_to_ex": 1,
+     "forwards_ex_mem_to_id": 0,
+     "partial": true
+    },
+    "reference_match": null
+   }
+  },
+  {
+   "cycles_executed": 1,
+   "stop_reason": "cycle_budget",
+   "state": {
+    "simulation_id": "a0e1b50556a64606ae5d27a9e3820963",
+    "status": "running",
+    "cycle": 8,
+    "finished": false,
+    "config": {
+     "forwarding": true,
+     "predictor": "always_not_taken",
+     "predictor_initial_state": null,
+     "predictor_index_bits": null,
+     "branch_resolution_stage": "EX",
+     "max_cycles": 5000,
+     "data_memory_size": 4096,
+     "initial_registers": {},
+     "initial_memory": {
+      "0": 5
+     }
+    },
+    "history": {
+     "first_cycle": 0,
+     "last_cycle": 8
+    },
+    "snapshot": {
+     "cycle": 8,
+     "status": "running",
+     "fetch_pc": 24,
+     "next_pc": 8,
+     "stages": [
+      {
+       "stage": "IF",
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "ID",
+       "kind": "instruction",
+       "seq": 5,
+       "instruction_id": 5,
+       "pc": 20,
+       "text": "sw x3, 4(x0)",
+       "status": "squashed",
+       "bubble_reason": null,
+       "speculative": true
+      },
+      {
+       "stage": "EX",
+       "kind": "instruction",
+       "seq": 4,
+       "instruction_id": 4,
+       "pc": 16,
+       "text": "bne x1, x0, loop",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "MEM",
+       "kind": "instruction",
+       "seq": 3,
+       "instruction_id": 3,
+       "pc": 12,
+       "text": "addi x1, x1, -1",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "WB",
+       "kind": "instruction",
+       "seq": 2,
+       "instruction_id": 2,
+       "pc": 8,
+       "text": "add x3, x3, x2",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      }
+     ],
+     "pipeline_registers": {
+      "if_id": {
+       "kind": "bubble",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": "flush",
+       "cause_seq": 4,
+       "fields": {}
+      },
+      "id_ex": {
+       "kind": "bubble",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": "flush",
+       "cause_seq": 4,
+       "fields": {}
+      },
+      "ex_mem": {
+       "kind": "instruction",
+       "seq": 4,
+       "instruction_id": 4,
+       "text": "bne x1, x0, loop",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "alu_result": 0,
+        "store_value": 0,
+        "branch_taken": true
+       }
+      },
+      "mem_wb": {
+       "kind": "instruction",
+       "seq": 3,
+       "instruction_id": 3,
+       "text": "addi x1, x1, -1",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "value": 1
+       }
+      }
+     },
+     "held_fetch_seq": null,
+     "registers": [
+      0,
+      2,
+      5,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "memory": [
+      {
+       "address": 0,
+       "value": 5
+      }
+     ],
+     "predictor": {
+      "kind": "always_not_taken",
+      "initial_state": null,
+      "index_bits": null,
+      "entries": []
+     },
+     "events": [
+      {
+       "cycle": 8,
+       "explanation": "'add x3, x3, x2' writes x3 = 5 (it was 0).",
+       "type": "register_write",
+       "seq": 2,
+       "register": 3,
+       "old": 0,
+       "new": 5,
+       "discarded": false
+      },
+      {
+       "cycle": 8,
+       "explanation": "'add x3, x3, x2' is finished.",
+       "type": "retire",
+       "seq": 2,
+       "instruction_id": 2
+      },
+      {
+       "cycle": 8,
+       "explanation": "Forward from MEM to EX: 'bne x1, x0, loop' gets x1 = 1 directly from 'addi x1, x1, -1', before it is written to the registers. No need to wait.",
+       "type": "forward",
+       "consumer_seq": 4,
+       "producer_seq": 3,
+       "register": 1,
+       "operand": "rs1",
+       "value": 1,
+       "path": "EX/MEM->EX"
+      },
+      {
+       "cycle": 8,
+       "explanation": "'bne x1, x0, loop' is checked in EX: x1 is 1 and x0 is 0, so the branch is TAKEN. The prediction was NOT TAKEN: WRONG.",
+       "type": "branch_resolved",
+       "seq": 4,
+       "pc": 16,
+       "stage": "EX",
+       "predictor": "always_not_taken",
+       "fetch_cycle": 6,
+       "state_at_prediction": null,
+       "predicted_taken": false,
+       "predicted_next_pc": 20,
+       "actual_taken": true,
+       "correct": false,
+       "target_pc": 8,
+       "actual_next_pc": 8,
+       "redirected": true,
+       "recovery_pc": 8,
+       "recovery_cycle": 9,
+       "flushed_seqs": [
+        5
+       ],
+       "state_before_update": null,
+       "state_after_update": null,
+       "lhs": 1,
+       "rhs": 0
+      },
+      {
+       "cycle": 8,
+       "explanation": "Flush: the prediction for 'bne x1, x0, loop' was wrong, so 'sw x3, 4(x0)' came from the wrong path and is removed. They never change registers or memory. The correct fetch is from 0x0008 (loop) in cycle 9.",
+       "type": "flush",
+       "branch_seq": 4,
+       "resolution_stage": "EX",
+       "squashed_seqs": [
+        5
+       ],
+       "flushed_stages": [
+        "IF",
+        "ID"
+       ],
+       "redirect_pc": 8,
+       "recovery_cycle": 9
+      }
+     ]
+    },
+    "metrics": {
+     "total_cycles": 8,
+     "retired_instructions": 3,
+     "cpi": 2.6666666666666665,
+     "ipc": 0.375,
+     "steady_state_cpi": 1.3333333333333333,
+     "data_hazard_stalls": 1,
+     "load_use_stalls": 1,
+     "wrong_path_stalls": 0,
+     "control_hazard_stalls": 2,
+     "branch_recovery_cycles": 2,
+     "bubble_count": 3,
+     "branch_count": 1,
+     "taken_branches": 1,
+     "correct_predictions": 0,
+     "incorrect_predictions": 1,
+     "prediction_accuracy": 0.0,
+     "redirects": 1,
+     "wrong_path_instructions_squashed": 1,
+     "forwards_ex_mem_to_ex": 1,
+     "forwards_mem_wb_to_ex": 1,
+     "forwards_ex_mem_to_id": 0,
+     "partial": true
+    },
+    "reference_match": null
+   }
+  },
+  {
+   "cycles_executed": 1,
+   "stop_reason": "cycle_budget",
+   "state": {
+    "simulation_id": "a0e1b50556a64606ae5d27a9e3820963",
+    "status": "running",
+    "cycle": 9,
+    "finished": false,
+    "config": {
+     "forwarding": true,
+     "predictor": "always_not_taken",
+     "predictor_initial_state": null,
+     "predictor_index_bits": null,
+     "branch_resolution_stage": "EX",
+     "max_cycles": 5000,
+     "data_memory_size": 4096,
+     "initial_registers": {},
+     "initial_memory": {
+      "0": 5
+     }
+    },
+    "history": {
+     "first_cycle": 0,
+     "last_cycle": 9
+    },
+    "snapshot": {
+     "cycle": 9,
+     "status": "running",
+     "fetch_pc": 8,
+     "next_pc": 12,
+     "stages": [
+      {
+       "stage": "IF",
+       "kind": "instruction",
+       "seq": 6,
+       "instruction_id": 2,
+       "pc": 8,
+       "text": "add x3, x3, x2",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "ID",
+       "kind": "bubble",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": "flush",
+       "speculative": false
+      },
+      {
+       "stage": "EX",
+       "kind": "bubble",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": "flush",
+       "speculative": false
+      },
+      {
+       "stage": "MEM",
+       "kind": "instruction",
+       "seq": 4,
+       "instruction_id": 4,
+       "pc": 16,
+       "text": "bne x1, x0, loop",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "WB",
+       "kind": "instruction",
+       "seq": 3,
+       "instruction_id": 3,
+       "pc": 12,
+       "text": "addi x1, x1, -1",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      }
+     ],
+     "pipeline_registers": {
+      "if_id": {
+       "kind": "instruction",
+       "seq": 6,
+       "instruction_id": 2,
+       "text": "add x3, x3, x2",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "pc": 8,
+        "predicted_next_pc": 12,
+        "predicted_taken": null
+       }
+      },
+      "id_ex": {
+       "kind": "bubble",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": "flush",
+       "cause_seq": 4,
+       "fields": {}
+      },
+      "ex_mem": {
+       "kind": "bubble",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": "flush",
+       "cause_seq": 4,
+       "fields": {}
+      },
+      "mem_wb": {
+       "kind": "instruction",
+       "seq": 4,
+       "instruction_id": 4,
+       "text": "bne x1, x0, loop",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "value": 0
+       }
+      }
+     },
+     "held_fetch_seq": null,
+     "registers": [
+      0,
+      1,
+      5,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "memory": [
+      {
+       "address": 0,
+       "value": 5
+      }
+     ],
+     "predictor": {
+      "kind": "always_not_taken",
+      "initial_state": null,
+      "index_bits": null,
+      "entries": []
+     },
+     "events": [
+      {
+       "cycle": 9,
+       "explanation": "'addi x1, x1, -1' writes x1 = 1 (it was 2).",
+       "type": "register_write",
+       "seq": 3,
+       "register": 1,
+       "old": 2,
+       "new": 1,
+       "discarded": false
+      },
+      {
+       "cycle": 9,
+       "explanation": "'addi x1, x1, -1' is finished.",
+       "type": "retire",
+       "seq": 3,
+       "instruction_id": 3
+      },
+      {
+       "cycle": 9,
+       "explanation": "'add x3, x3, x2' is fetched from address 0x0008.",
+       "type": "fetch",
+       "seq": 6,
+       "pc": 8,
+       "instruction_id": 2
+      }
+     ]
+    },
+    "metrics": {
+     "total_cycles": 9,
+     "retired_instructions": 4,
+     "cpi": 2.25,
+     "ipc": 0.4444444444444444,
+     "steady_state_cpi": 1.25,
+     "data_hazard_stalls": 1,
+     "load_use_stalls": 1,
+     "wrong_path_stalls": 0,
+     "control_hazard_stalls": 2,
+     "branch_recovery_cycles": 2,
+     "bubble_count": 3,
+     "branch_count": 1,
+     "taken_branches": 1,
+     "correct_predictions": 0,
+     "incorrect_predictions": 1,
+     "prediction_accuracy": 0.0,
+     "redirects": 1,
+     "wrong_path_instructions_squashed": 1,
+     "forwards_ex_mem_to_ex": 1,
+     "forwards_mem_wb_to_ex": 1,
+     "forwards_ex_mem_to_id": 0,
+     "partial": true
+    },
+    "reference_match": null
+   }
+  },
+  {
+   "cycles_executed": 1,
+   "stop_reason": "cycle_budget",
+   "state": {
+    "simulation_id": "a0e1b50556a64606ae5d27a9e3820963",
+    "status": "running",
+    "cycle": 10,
+    "finished": false,
+    "config": {
+     "forwarding": true,
+     "predictor": "always_not_taken",
+     "predictor_initial_state": null,
+     "predictor_index_bits": null,
+     "branch_resolution_stage": "EX",
+     "max_cycles": 5000,
+     "data_memory_size": 4096,
+     "initial_registers": {},
+     "initial_memory": {
+      "0": 5
+     }
+    },
+    "history": {
+     "first_cycle": 0,
+     "last_cycle": 10
+    },
+    "snapshot": {
+     "cycle": 10,
+     "status": "running",
+     "fetch_pc": 12,
+     "next_pc": 16,
+     "stages": [
+      {
+       "stage": "IF",
+       "kind": "instruction",
+       "seq": 7,
+       "instruction_id": 3,
+       "pc": 12,
+       "text": "addi x1, x1, -1",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "ID",
+       "kind": "instruction",
+       "seq": 6,
+       "instruction_id": 2,
+       "pc": 8,
+       "text": "add x3, x3, x2",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "EX",
+       "kind": "bubble",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": "flush",
+       "speculative": false
+      },
+      {
+       "stage": "MEM",
+       "kind": "bubble",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": "flush",
+       "speculative": false
+      },
+      {
+       "stage": "WB",
+       "kind": "instruction",
+       "seq": 4,
+       "instruction_id": 4,
+       "pc": 16,
+       "text": "bne x1, x0, loop",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      }
+     ],
+     "pipeline_registers": {
+      "if_id": {
+       "kind": "instruction",
+       "seq": 7,
+       "instruction_id": 3,
+       "text": "addi x1, x1, -1",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "pc": 12,
+        "predicted_next_pc": 16,
+        "predicted_taken": null
+       }
+      },
+      "id_ex": {
+       "kind": "instruction",
+       "seq": 6,
+       "instruction_id": 2,
+       "text": "add x3, x3, x2",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "rs1_value": 5,
+        "rs2_value": 5,
+        "branch_taken": null
+       }
+      },
+      "ex_mem": {
+       "kind": "bubble",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": "flush",
+       "cause_seq": 4,
+       "fields": {}
+      },
+      "mem_wb": {
+       "kind": "bubble",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": "flush",
+       "cause_seq": 4,
+       "fields": {}
+      }
+     },
+     "held_fetch_seq": null,
+     "registers": [
+      0,
+      1,
+      5,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "memory": [
+      {
+       "address": 0,
+       "value": 5
+      }
+     ],
+     "predictor": {
+      "kind": "always_not_taken",
+      "initial_state": null,
+      "index_bits": null,
+      "entries": []
+     },
+     "events": [
+      {
+       "cycle": 10,
+       "explanation": "'bne x1, x0, loop' is finished.",
+       "type": "retire",
+       "seq": 4,
+       "instruction_id": 4
+      },
+      {
+       "cycle": 10,
+       "explanation": "'addi x1, x1, -1' is fetched from address 0x000C.",
+       "type": "fetch",
+       "seq": 7,
+       "pc": 12,
+       "instruction_id": 3
+      }
+     ]
+    },
+    "metrics": {
+     "total_cycles": 10,
+     "retired_instructions": 5,
+     "cpi": 2.0,
+     "ipc": 0.5,
+     "steady_state_cpi": 1.2,
+     "data_hazard_stalls": 1,
+     "load_use_stalls": 1,
+     "wrong_path_stalls": 0,
+     "control_hazard_stalls": 2,
+     "branch_recovery_cycles": 2,
+     "bubble_count": 3,
+     "branch_count": 1,
+     "taken_branches": 1,
+     "correct_predictions": 0,
+     "incorrect_predictions": 1,
+     "prediction_accuracy": 0.0,
+     "redirects": 1,
+     "wrong_path_instructions_squashed": 1,
+     "forwards_ex_mem_to_ex": 1,
+     "forwards_mem_wb_to_ex": 1,
+     "forwards_ex_mem_to_id": 0,
+     "partial": true
+    },
+    "reference_match": null
+   }
+  },
+  {
+   "cycles_executed": 1,
+   "stop_reason": "cycle_budget",
+   "state": {
+    "simulation_id": "a0e1b50556a64606ae5d27a9e3820963",
+    "status": "running",
+    "cycle": 11,
+    "finished": false,
+    "config": {
+     "forwarding": true,
+     "predictor": "always_not_taken",
+     "predictor_initial_state": null,
+     "predictor_index_bits": null,
+     "branch_resolution_stage": "EX",
+     "max_cycles": 5000,
+     "data_memory_size": 4096,
+     "initial_registers": {},
+     "initial_memory": {
+      "0": 5
+     }
+    },
+    "history": {
+     "first_cycle": 0,
+     "last_cycle": 11
+    },
+    "snapshot": {
+     "cycle": 11,
+     "status": "running",
+     "fetch_pc": 16,
+     "next_pc": 20,
+     "stages": [
+      {
+       "stage": "IF",
+       "kind": "instruction",
+       "seq": 8,
+       "instruction_id": 4,
+       "pc": 16,
+       "text": "bne x1, x0, loop",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "ID",
+       "kind": "instruction",
+       "seq": 7,
+       "instruction_id": 3,
+       "pc": 12,
+       "text": "addi x1, x1, -1",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "EX",
+       "kind": "instruction",
+       "seq": 6,
+       "instruction_id": 2,
+       "pc": 8,
+       "text": "add x3, x3, x2",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "MEM",
+       "kind": "bubble",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": "flush",
+       "speculative": false
+      },
+      {
+       "stage": "WB",
+       "kind": "bubble",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": "flush",
+       "speculative": false
+      }
+     ],
+     "pipeline_registers": {
+      "if_id": {
+       "kind": "instruction",
+       "seq": 8,
+       "instruction_id": 4,
+       "text": "bne x1, x0, loop",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "pc": 16,
+        "predicted_next_pc": 20,
+        "predicted_taken": false
+       }
+      },
+      "id_ex": {
+       "kind": "instruction",
+       "seq": 7,
+       "instruction_id": 3,
+       "text": "addi x1, x1, -1",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "rs1_value": 1,
+        "rs2_value": 0,
+        "branch_taken": null
+       }
+      },
+      "ex_mem": {
+       "kind": "instruction",
+       "seq": 6,
+       "instruction_id": 2,
+       "text": "add x3, x3, x2",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "alu_result": 10,
+        "store_value": 0,
+        "branch_taken": null
+       }
+      },
+      "mem_wb": {
+       "kind": "bubble",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": "flush",
+       "cause_seq": 4,
+       "fields": {}
+      }
+     },
+     "held_fetch_seq": null,
+     "registers": [
+      0,
+      1,
+      5,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "memory": [
+      {
+       "address": 0,
+       "value": 5
+      }
+     ],
+     "predictor": {
+      "kind": "always_not_taken",
+      "initial_state": null,
+      "index_bits": null,
+      "entries": []
+     },
+     "events": [
+      {
+       "cycle": 11,
+       "explanation": "'bne x1, x0, loop' is fetched from address 0x0010.",
+       "type": "fetch",
+       "seq": 8,
+       "pc": 16,
+       "instruction_id": 4
+      },
+      {
+       "cycle": 11,
+       "explanation": "Prediction for 'bne x1, x0, loop': NOT TAKEN, because this predictor always gives the same answer. The next fetch is from 0x0014.",
+       "type": "branch_predicted",
+       "seq": 8,
+       "pc": 16,
+       "predictor": "always_not_taken",
+       "state": null,
+       "seen": true,
+       "predicted_taken": false,
+       "target_pc": 8,
+       "predicted_next_pc": 20
+      }
+     ]
+    },
+    "metrics": {
+     "total_cycles": 11,
+     "retired_instructions": 5,
+     "cpi": 2.2,
+     "ipc": 0.45454545454545453,
+     "steady_state_cpi": 1.4,
+     "data_hazard_stalls": 1,
+     "load_use_stalls": 1,
+     "wrong_path_stalls": 0,
+     "control_hazard_stalls": 2,
+     "branch_recovery_cycles": 2,
+     "bubble_count": 3,
+     "branch_count": 1,
+     "taken_branches": 1,
+     "correct_predictions": 0,
+     "incorrect_predictions": 1,
+     "prediction_accuracy": 0.0,
+     "redirects": 1,
+     "wrong_path_instructions_squashed": 1,
+     "forwards_ex_mem_to_ex": 1,
+     "forwards_mem_wb_to_ex": 1,
+     "forwards_ex_mem_to_id": 0,
+     "partial": true
+    },
+    "reference_match": null
+   }
+  },
+  {
+   "cycles_executed": 1,
+   "stop_reason": "cycle_budget",
+   "state": {
+    "simulation_id": "a0e1b50556a64606ae5d27a9e3820963",
+    "status": "draining",
+    "cycle": 12,
+    "finished": false,
+    "config": {
+     "forwarding": true,
+     "predictor": "always_not_taken",
+     "predictor_initial_state": null,
+     "predictor_index_bits": null,
+     "branch_resolution_stage": "EX",
+     "max_cycles": 5000,
+     "data_memory_size": 4096,
+     "initial_registers": {},
+     "initial_memory": {
+      "0": 5
+     }
+    },
+    "history": {
+     "first_cycle": 0,
+     "last_cycle": 12
+    },
+    "snapshot": {
+     "cycle": 12,
+     "status": "draining",
+     "fetch_pc": 20,
+     "next_pc": 24,
+     "stages": [
+      {
+       "stage": "IF",
+       "kind": "instruction",
+       "seq": 9,
+       "instruction_id": 5,
+       "pc": 20,
+       "text": "sw x3, 4(x0)",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": true
+      },
+      {
+       "stage": "ID",
+       "kind": "instruction",
+       "seq": 8,
+       "instruction_id": 4,
+       "pc": 16,
+       "text": "bne x1, x0, loop",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "EX",
+       "kind": "instruction",
+       "seq": 7,
+       "instruction_id": 3,
+       "pc": 12,
+       "text": "addi x1, x1, -1",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "MEM",
+       "kind": "instruction",
+       "seq": 6,
+       "instruction_id": 2,
+       "pc": 8,
+       "text": "add x3, x3, x2",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "WB",
+       "kind": "bubble",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": "flush",
+       "speculative": false
+      }
+     ],
+     "pipeline_registers": {
+      "if_id": {
+       "kind": "instruction",
+       "seq": 9,
+       "instruction_id": 5,
+       "text": "sw x3, 4(x0)",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "pc": 20,
+        "predicted_next_pc": 24,
+        "predicted_taken": null
+       }
+      },
+      "id_ex": {
+       "kind": "instruction",
+       "seq": 8,
+       "instruction_id": 4,
+       "text": "bne x1, x0, loop",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "rs1_value": 1,
+        "rs2_value": 0,
+        "branch_taken": null
+       }
+      },
+      "ex_mem": {
+       "kind": "instruction",
+       "seq": 7,
+       "instruction_id": 3,
+       "text": "addi x1, x1, -1",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "alu_result": 0,
+        "store_value": 0,
+        "branch_taken": null
+       }
+      },
+      "mem_wb": {
+       "kind": "instruction",
+       "seq": 6,
+       "instruction_id": 2,
+       "text": "add x3, x3, x2",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "value": 10
+       }
+      }
+     },
+     "held_fetch_seq": null,
+     "registers": [
+      0,
+      1,
+      5,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "memory": [
+      {
+       "address": 0,
+       "value": 5
+      }
+     ],
+     "predictor": {
+      "kind": "always_not_taken",
+      "initial_state": null,
+      "index_bits": null,
+      "entries": []
+     },
+     "events": [
+      {
+       "cycle": 12,
+       "explanation": "Data hazard: 'bne x1, x0, loop' needs x1, but 'addi x1, x1, -1' has not written it to the registers yet. Solution: forward from MEM to EX in the next cycle.",
+       "type": "hazard",
+       "kind": "ex_dependency",
+       "consumer_seq": 8,
+       "producer_seq": 7,
+       "registers": [
+        1
+       ],
+       "producer_stage": "EX",
+       "resolution": "forward",
+       "forward_path": "EX/MEM->EX"
+      },
+      {
+       "cycle": 12,
+       "explanation": "'sw x3, 4(x0)' is fetched from address 0x0014.",
+       "type": "fetch",
+       "seq": 9,
+       "pc": 20,
+       "instruction_id": 5
+      }
+     ]
+    },
+    "metrics": {
+     "total_cycles": 12,
+     "retired_instructions": 5,
+     "cpi": 2.4,
+     "ipc": 0.4166666666666667,
+     "steady_state_cpi": 1.6,
+     "data_hazard_stalls": 1,
+     "load_use_stalls": 1,
+     "wrong_path_stalls": 0,
+     "control_hazard_stalls": 2,
+     "branch_recovery_cycles": 2,
+     "bubble_count": 3,
+     "branch_count": 1,
+     "taken_branches": 1,
+     "correct_predictions": 0,
+     "incorrect_predictions": 1,
+     "prediction_accuracy": 0.0,
+     "redirects": 1,
+     "wrong_path_instructions_squashed": 1,
+     "forwards_ex_mem_to_ex": 1,
+     "forwards_mem_wb_to_ex": 1,
+     "forwards_ex_mem_to_id": 0,
+     "partial": true
+    },
+    "reference_match": null
+   }
+  },
+  {
+   "cycles_executed": 1,
+   "stop_reason": "cycle_budget",
+   "state": {
+    "simulation_id": "a0e1b50556a64606ae5d27a9e3820963",
+    "status": "draining",
+    "cycle": 13,
+    "finished": false,
+    "config": {
+     "forwarding": true,
+     "predictor": "always_not_taken",
+     "predictor_initial_state": null,
+     "predictor_index_bits": null,
+     "branch_resolution_stage": "EX",
+     "max_cycles": 5000,
+     "data_memory_size": 4096,
+     "initial_registers": {},
+     "initial_memory": {
+      "0": 5
+     }
+    },
+    "history": {
+     "first_cycle": 0,
+     "last_cycle": 13
+    },
+    "snapshot": {
+     "cycle": 13,
+     "status": "draining",
+     "fetch_pc": 24,
+     "next_pc": 24,
+     "stages": [
+      {
+       "stage": "IF",
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "ID",
+       "kind": "instruction",
+       "seq": 9,
+       "instruction_id": 5,
+       "pc": 20,
+       "text": "sw x3, 4(x0)",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": true
+      },
+      {
+       "stage": "EX",
+       "kind": "instruction",
+       "seq": 8,
+       "instruction_id": 4,
+       "pc": 16,
+       "text": "bne x1, x0, loop",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "MEM",
+       "kind": "instruction",
+       "seq": 7,
+       "instruction_id": 3,
+       "pc": 12,
+       "text": "addi x1, x1, -1",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "WB",
+       "kind": "instruction",
+       "seq": 6,
+       "instruction_id": 2,
+       "pc": 8,
+       "text": "add x3, x3, x2",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      }
+     ],
+     "pipeline_registers": {
+      "if_id": {
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {}
+      },
+      "id_ex": {
+       "kind": "instruction",
+       "seq": 9,
+       "instruction_id": 5,
+       "text": "sw x3, 4(x0)",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "rs1_value": 0,
+        "rs2_value": 10,
+        "branch_taken": null
+       }
+      },
+      "ex_mem": {
+       "kind": "instruction",
+       "seq": 8,
+       "instruction_id": 4,
+       "text": "bne x1, x0, loop",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "alu_result": 0,
+        "store_value": 0,
+        "branch_taken": false
+       }
+      },
+      "mem_wb": {
+       "kind": "instruction",
+       "seq": 7,
+       "instruction_id": 3,
+       "text": "addi x1, x1, -1",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "value": 0
+       }
+      }
+     },
+     "held_fetch_seq": null,
+     "registers": [
+      0,
+      1,
+      5,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "memory": [
+      {
+       "address": 0,
+       "value": 5
+      }
+     ],
+     "predictor": {
+      "kind": "always_not_taken",
+      "initial_state": null,
+      "index_bits": null,
+      "entries": []
+     },
+     "events": [
+      {
+       "cycle": 13,
+       "explanation": "'add x3, x3, x2' writes x3 = 10 (it was 5).",
+       "type": "register_write",
+       "seq": 6,
+       "register": 3,
+       "old": 5,
+       "new": 10,
+       "discarded": false
+      },
+      {
+       "cycle": 13,
+       "explanation": "'add x3, x3, x2' is finished.",
+       "type": "retire",
+       "seq": 6,
+       "instruction_id": 2
+      },
+      {
+       "cycle": 13,
+       "explanation": "Forward from MEM to EX: 'bne x1, x0, loop' gets x1 = 0 directly from 'addi x1, x1, -1', before it is written to the registers. No need to wait.",
+       "type": "forward",
+       "consumer_seq": 8,
+       "producer_seq": 7,
+       "register": 1,
+       "operand": "rs1",
+       "value": 0,
+       "path": "EX/MEM->EX"
+      },
+      {
+       "cycle": 13,
+       "explanation": "'bne x1, x0, loop' is checked in EX: x1 is 0 and x0 is 0, so the branch is NOT TAKEN. The prediction was NOT TAKEN: CORRECT.",
+       "type": "branch_resolved",
+       "seq": 8,
+       "pc": 16,
+       "stage": "EX",
+       "predictor": "always_not_taken",
+       "fetch_cycle": 11,
+       "state_at_prediction": null,
+       "predicted_taken": false,
+       "predicted_next_pc": 20,
+       "actual_taken": false,
+       "correct": true,
+       "target_pc": 8,
+       "actual_next_pc": 20,
+       "redirected": false,
+       "recovery_pc": null,
+       "recovery_cycle": null,
+       "flushed_seqs": [],
+       "state_before_update": null,
+       "state_after_update": null,
+       "lhs": 0,
+       "rhs": 0
+      }
+     ]
+    },
+    "metrics": {
+     "total_cycles": 13,
+     "retired_instructions": 6,
+     "cpi": 2.1666666666666665,
+     "ipc": 0.46153846153846156,
+     "steady_state_cpi": 1.5,
+     "data_hazard_stalls": 1,
+     "load_use_stalls": 1,
+     "wrong_path_stalls": 0,
+     "control_hazard_stalls": 2,
+     "branch_recovery_cycles": 2,
+     "bubble_count": 3,
+     "branch_count": 2,
+     "taken_branches": 1,
+     "correct_predictions": 1,
+     "incorrect_predictions": 1,
+     "prediction_accuracy": 0.5,
+     "redirects": 1,
+     "wrong_path_instructions_squashed": 1,
+     "forwards_ex_mem_to_ex": 2,
+     "forwards_mem_wb_to_ex": 1,
+     "forwards_ex_mem_to_id": 0,
+     "partial": true
+    },
+    "reference_match": null
+   }
+  },
+  {
+   "cycles_executed": 1,
+   "stop_reason": "cycle_budget",
+   "state": {
+    "simulation_id": "a0e1b50556a64606ae5d27a9e3820963",
+    "status": "draining",
+    "cycle": 14,
+    "finished": false,
+    "config": {
+     "forwarding": true,
+     "predictor": "always_not_taken",
+     "predictor_initial_state": null,
+     "predictor_index_bits": null,
+     "branch_resolution_stage": "EX",
+     "max_cycles": 5000,
+     "data_memory_size": 4096,
+     "initial_registers": {},
+     "initial_memory": {
+      "0": 5
+     }
+    },
+    "history": {
+     "first_cycle": 0,
+     "last_cycle": 14
+    },
+    "snapshot": {
+     "cycle": 14,
+     "status": "draining",
+     "fetch_pc": 24,
+     "next_pc": 24,
+     "stages": [
+      {
+       "stage": "IF",
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "ID",
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "EX",
+       "kind": "instruction",
+       "seq": 9,
+       "instruction_id": 5,
+       "pc": 20,
+       "text": "sw x3, 4(x0)",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "MEM",
+       "kind": "instruction",
+       "seq": 8,
+       "instruction_id": 4,
+       "pc": 16,
+       "text": "bne x1, x0, loop",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "WB",
+       "kind": "instruction",
+       "seq": 7,
+       "instruction_id": 3,
+       "pc": 12,
+       "text": "addi x1, x1, -1",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      }
+     ],
+     "pipeline_registers": {
+      "if_id": {
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {}
+      },
+      "id_ex": {
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {}
+      },
+      "ex_mem": {
+       "kind": "instruction",
+       "seq": 9,
+       "instruction_id": 5,
+       "text": "sw x3, 4(x0)",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "alu_result": 4,
+        "store_value": 10,
+        "branch_taken": null
+       }
+      },
+      "mem_wb": {
+       "kind": "instruction",
+       "seq": 8,
+       "instruction_id": 4,
+       "text": "bne x1, x0, loop",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "value": 0
+       }
+      }
+     },
+     "held_fetch_seq": null,
+     "registers": [
+      0,
+      0,
+      5,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "memory": [
+      {
+       "address": 0,
+       "value": 5
+      }
+     ],
+     "predictor": {
+      "kind": "always_not_taken",
+      "initial_state": null,
+      "index_bits": null,
+      "entries": []
+     },
+     "events": [
+      {
+       "cycle": 14,
+       "explanation": "'addi x1, x1, -1' writes x1 = 0 (it was 1).",
+       "type": "register_write",
+       "seq": 7,
+       "register": 1,
+       "old": 1,
+       "new": 0,
+       "discarded": false
+      },
+      {
+       "cycle": 14,
+       "explanation": "'addi x1, x1, -1' is finished.",
+       "type": "retire",
+       "seq": 7,
+       "instruction_id": 3
+      }
+     ]
+    },
+    "metrics": {
+     "total_cycles": 14,
+     "retired_instructions": 7,
+     "cpi": 2.0,
+     "ipc": 0.5,
+     "steady_state_cpi": 1.4285714285714286,
+     "data_hazard_stalls": 1,
+     "load_use_stalls": 1,
+     "wrong_path_stalls": 0,
+     "control_hazard_stalls": 2,
+     "branch_recovery_cycles": 2,
+     "bubble_count": 3,
+     "branch_count": 2,
+     "taken_branches": 1,
+     "correct_predictions": 1,
+     "incorrect_predictions": 1,
+     "prediction_accuracy": 0.5,
+     "redirects": 1,
+     "wrong_path_instructions_squashed": 1,
+     "forwards_ex_mem_to_ex": 2,
+     "forwards_mem_wb_to_ex": 1,
+     "forwards_ex_mem_to_id": 0,
+     "partial": true
+    },
+    "reference_match": null
+   }
+  },
+  {
+   "cycles_executed": 1,
+   "stop_reason": "cycle_budget",
+   "state": {
+    "simulation_id": "a0e1b50556a64606ae5d27a9e3820963",
+    "status": "draining",
+    "cycle": 15,
+    "finished": false,
+    "config": {
+     "forwarding": true,
+     "predictor": "always_not_taken",
+     "predictor_initial_state": null,
+     "predictor_index_bits": null,
+     "branch_resolution_stage": "EX",
+     "max_cycles": 5000,
+     "data_memory_size": 4096,
+     "initial_registers": {},
+     "initial_memory": {
+      "0": 5
+     }
+    },
+    "history": {
+     "first_cycle": 0,
+     "last_cycle": 15
+    },
+    "snapshot": {
+     "cycle": 15,
+     "status": "draining",
+     "fetch_pc": 24,
+     "next_pc": 24,
+     "stages": [
+      {
+       "stage": "IF",
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "ID",
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "EX",
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "MEM",
+       "kind": "instruction",
+       "seq": 9,
+       "instruction_id": 5,
+       "pc": 20,
+       "text": "sw x3, 4(x0)",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "WB",
+       "kind": "instruction",
+       "seq": 8,
+       "instruction_id": 4,
+       "pc": 16,
+       "text": "bne x1, x0, loop",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      }
+     ],
+     "pipeline_registers": {
+      "if_id": {
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {}
+      },
+      "id_ex": {
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {}
+      },
+      "ex_mem": {
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {}
+      },
+      "mem_wb": {
+       "kind": "instruction",
+       "seq": 9,
+       "instruction_id": 5,
+       "text": "sw x3, 4(x0)",
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {
+        "value": 0
+       }
+      }
+     },
+     "held_fetch_seq": null,
+     "registers": [
+      0,
+      0,
+      5,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "memory": [
+      {
+       "address": 0,
+       "value": 5
+      },
+      {
+       "address": 4,
+       "value": 10
+      }
+     ],
+     "predictor": {
+      "kind": "always_not_taken",
+      "initial_state": null,
+      "index_bits": null,
+      "entries": []
+     },
+     "events": [
+      {
+       "cycle": 15,
+       "explanation": "'bne x1, x0, loop' is finished.",
+       "type": "retire",
+       "seq": 8,
+       "instruction_id": 4
+      },
+      {
+       "cycle": 15,
+       "explanation": "'sw x3, 4(x0)' writes 10 to memory address 0x0004 (it was 0).",
+       "type": "memory_write",
+       "seq": 9,
+       "address": 4,
+       "old": 0,
+       "new": 10
+      }
+     ]
+    },
+    "metrics": {
+     "total_cycles": 15,
+     "retired_instructions": 8,
+     "cpi": 1.875,
+     "ipc": 0.5333333333333333,
+     "steady_state_cpi": 1.375,
+     "data_hazard_stalls": 1,
+     "load_use_stalls": 1,
+     "wrong_path_stalls": 0,
+     "control_hazard_stalls": 2,
+     "branch_recovery_cycles": 2,
+     "bubble_count": 3,
+     "branch_count": 2,
+     "taken_branches": 1,
+     "correct_predictions": 1,
+     "incorrect_predictions": 1,
+     "prediction_accuracy": 0.5,
+     "redirects": 1,
+     "wrong_path_instructions_squashed": 1,
+     "forwards_ex_mem_to_ex": 2,
+     "forwards_mem_wb_to_ex": 1,
+     "forwards_ex_mem_to_id": 0,
+     "partial": true
+    },
+    "reference_match": null
+   }
+  },
+  {
+   "cycles_executed": 1,
+   "stop_reason": "halted",
+   "state": {
+    "simulation_id": "a0e1b50556a64606ae5d27a9e3820963",
+    "status": "halted",
+    "cycle": 16,
+    "finished": true,
+    "config": {
+     "forwarding": true,
+     "predictor": "always_not_taken",
+     "predictor_initial_state": null,
+     "predictor_index_bits": null,
+     "branch_resolution_stage": "EX",
+     "max_cycles": 5000,
+     "data_memory_size": 4096,
+     "initial_registers": {},
+     "initial_memory": {
+      "0": 5
+     }
+    },
+    "history": {
+     "first_cycle": 0,
+     "last_cycle": 16
+    },
+    "snapshot": {
+     "cycle": 16,
+     "status": "halted",
+     "fetch_pc": 24,
+     "next_pc": 24,
+     "stages": [
+      {
+       "stage": "IF",
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "ID",
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "EX",
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "MEM",
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "pc": null,
+       "text": null,
+       "status": null,
+       "bubble_reason": null,
+       "speculative": false
+      },
+      {
+       "stage": "WB",
+       "kind": "instruction",
+       "seq": 9,
+       "instruction_id": 5,
+       "pc": 20,
+       "text": "sw x3, 4(x0)",
+       "status": "normal",
+       "bubble_reason": null,
+       "speculative": false
+      }
+     ],
+     "pipeline_registers": {
+      "if_id": {
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {}
+      },
+      "id_ex": {
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {}
+      },
+      "ex_mem": {
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {}
+      },
+      "mem_wb": {
+       "kind": "empty",
+       "seq": null,
+       "instruction_id": null,
+       "text": null,
+       "bubble_reason": null,
+       "cause_seq": null,
+       "fields": {}
+      }
+     },
+     "held_fetch_seq": null,
+     "registers": [
+      0,
+      0,
+      5,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "memory": [
+      {
+       "address": 0,
+       "value": 5
+      },
+      {
+       "address": 4,
+       "value": 10
+      }
+     ],
+     "predictor": {
+      "kind": "always_not_taken",
+      "initial_state": null,
+      "index_bits": null,
+      "entries": []
+     },
+     "events": [
+      {
+       "cycle": 16,
+       "explanation": "'sw x3, 4(x0)' is finished.",
+       "type": "retire",
+       "seq": 9,
+       "instruction_id": 5
+      },
+      {
+       "cycle": 16,
+       "explanation": "The program is finished: every instruction has left the pipeline. It took 16 cycles.",
+       "type": "halt",
+       "total_cycles": 16
+      }
+     ]
+    },
+    "metrics": {
+     "total_cycles": 16,
+     "retired_instructions": 9,
+     "cpi": 1.7777777777777777,
+     "ipc": 0.5625,
+     "steady_state_cpi": 1.3333333333333333,
+     "data_hazard_stalls": 1,
+     "load_use_stalls": 1,
+     "wrong_path_stalls": 0,
+     "control_hazard_stalls": 2,
+     "branch_recovery_cycles": 2,
+     "bubble_count": 3,
+     "branch_count": 2,
+     "taken_branches": 1,
+     "correct_predictions": 1,
+     "incorrect_predictions": 1,
+     "prediction_accuracy": 0.5,
+     "redirects": 1,
+     "wrong_path_instructions_squashed": 1,
+     "forwards_ex_mem_to_ex": 2,
+     "forwards_mem_wb_to_ex": 1,
+     "forwards_ex_mem_to_id": 0,
+     "partial": false
+    },
+    "reference_match": true
+   }
+  }
+ ],
+ "history": {
+  "simulation_id": "a0e1b50556a64606ae5d27a9e3820963",
+  "first_cycle": 0,
+  "last_cycle": 16,
+  "retire_cycles": [
+   5,
+   6,
+   8,
+   9,
+   10,
+   13,
+   14,
+   15,
+   16
+  ],
+  "start": 0,
+  "end": 16,
+  "next_start": null,
+  "snapshots": [
+   {
+    "cycle": 0,
+    "status": "ready",
+    "fetch_pc": 0,
+    "next_pc": 0,
+    "stages": [
+     {
+      "stage": "IF",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "ID",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "EX",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "MEM",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "WB",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     }
+    ],
+    "pipeline_registers": {
+     "if_id": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     },
+     "id_ex": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     },
+     "ex_mem": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     },
+     "mem_wb": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     }
+    },
+    "held_fetch_seq": null,
+    "registers": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "memory": [
+     {
+      "address": 0,
+      "value": 5
+     }
+    ],
+    "predictor": {
+     "kind": "always_not_taken",
+     "initial_state": null,
+     "index_bits": null,
+     "entries": []
+    },
+    "events": []
+   },
+   {
+    "cycle": 1,
+    "status": "running",
+    "fetch_pc": 0,
+    "next_pc": 4,
+    "stages": [
+     {
+      "stage": "IF",
+      "kind": "instruction",
+      "seq": 0,
+      "instruction_id": 0,
+      "pc": 0,
+      "text": "addi x1, x0, 2",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "ID",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "EX",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "MEM",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "WB",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     }
+    ],
+    "pipeline_registers": {
+     "if_id": {
+      "kind": "instruction",
+      "seq": 0,
+      "instruction_id": 0,
+      "text": "addi x1, x0, 2",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "pc": 0,
+       "predicted_next_pc": 4,
+       "predicted_taken": null
+      }
+     },
+     "id_ex": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     },
+     "ex_mem": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     },
+     "mem_wb": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     }
+    },
+    "held_fetch_seq": null,
+    "registers": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "memory": [
+     {
+      "address": 0,
+      "value": 5
+     }
+    ],
+    "predictor": {
+     "kind": "always_not_taken",
+     "initial_state": null,
+     "index_bits": null,
+     "entries": []
+    },
+    "events": [
+     {
+      "cycle": 1,
+      "explanation": "'addi x1, x0, 2' is fetched from address 0x0000.",
+      "type": "fetch",
+      "seq": 0,
+      "pc": 0,
+      "instruction_id": 0
+     }
+    ]
+   },
+   {
+    "cycle": 2,
+    "status": "running",
+    "fetch_pc": 4,
+    "next_pc": 8,
+    "stages": [
+     {
+      "stage": "IF",
+      "kind": "instruction",
+      "seq": 1,
+      "instruction_id": 1,
+      "pc": 4,
+      "text": "lw x2, 0(x0)",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "ID",
+      "kind": "instruction",
+      "seq": 0,
+      "instruction_id": 0,
+      "pc": 0,
+      "text": "addi x1, x0, 2",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "EX",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "MEM",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "WB",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     }
+    ],
+    "pipeline_registers": {
+     "if_id": {
+      "kind": "instruction",
+      "seq": 1,
+      "instruction_id": 1,
+      "text": "lw x2, 0(x0)",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "pc": 4,
+       "predicted_next_pc": 8,
+       "predicted_taken": null
+      }
+     },
+     "id_ex": {
+      "kind": "instruction",
+      "seq": 0,
+      "instruction_id": 0,
+      "text": "addi x1, x0, 2",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "rs1_value": 0,
+       "rs2_value": 0,
+       "branch_taken": null
+      }
+     },
+     "ex_mem": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     },
+     "mem_wb": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     }
+    },
+    "held_fetch_seq": null,
+    "registers": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "memory": [
+     {
+      "address": 0,
+      "value": 5
+     }
+    ],
+    "predictor": {
+     "kind": "always_not_taken",
+     "initial_state": null,
+     "index_bits": null,
+     "entries": []
+    },
+    "events": [
+     {
+      "cycle": 2,
+      "explanation": "'lw x2, 0(x0)' is fetched from address 0x0004.",
+      "type": "fetch",
+      "seq": 1,
+      "pc": 4,
+      "instruction_id": 1
+     }
+    ]
+   },
+   {
+    "cycle": 3,
+    "status": "running",
+    "fetch_pc": 8,
+    "next_pc": 12,
+    "stages": [
+     {
+      "stage": "IF",
+      "kind": "instruction",
+      "seq": 2,
+      "instruction_id": 2,
+      "pc": 8,
+      "text": "add x3, x3, x2",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "ID",
+      "kind": "instruction",
+      "seq": 1,
+      "instruction_id": 1,
+      "pc": 4,
+      "text": "lw x2, 0(x0)",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "EX",
+      "kind": "instruction",
+      "seq": 0,
+      "instruction_id": 0,
+      "pc": 0,
+      "text": "addi x1, x0, 2",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "MEM",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "WB",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     }
+    ],
+    "pipeline_registers": {
+     "if_id": {
+      "kind": "instruction",
+      "seq": 2,
+      "instruction_id": 2,
+      "text": "add x3, x3, x2",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "pc": 8,
+       "predicted_next_pc": 12,
+       "predicted_taken": null
+      }
+     },
+     "id_ex": {
+      "kind": "instruction",
+      "seq": 1,
+      "instruction_id": 1,
+      "text": "lw x2, 0(x0)",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "rs1_value": 0,
+       "rs2_value": 0,
+       "branch_taken": null
+      }
+     },
+     "ex_mem": {
+      "kind": "instruction",
+      "seq": 0,
+      "instruction_id": 0,
+      "text": "addi x1, x0, 2",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "alu_result": 2,
+       "store_value": 0,
+       "branch_taken": null
+      }
+     },
+     "mem_wb": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     }
+    },
+    "held_fetch_seq": null,
+    "registers": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "memory": [
+     {
+      "address": 0,
+      "value": 5
+     }
+    ],
+    "predictor": {
+     "kind": "always_not_taken",
+     "initial_state": null,
+     "index_bits": null,
+     "entries": []
+    },
+    "events": [
+     {
+      "cycle": 3,
+      "explanation": "'add x3, x3, x2' is fetched from address 0x0008.",
+      "type": "fetch",
+      "seq": 2,
+      "pc": 8,
+      "instruction_id": 2
+     }
+    ]
+   },
+   {
+    "cycle": 4,
+    "status": "running",
+    "fetch_pc": 12,
+    "next_pc": 12,
+    "stages": [
+     {
+      "stage": "IF",
+      "kind": "instruction",
+      "seq": 3,
+      "instruction_id": 3,
+      "pc": 12,
+      "text": "addi x1, x1, -1",
+      "status": "stalled",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "ID",
+      "kind": "instruction",
+      "seq": 2,
+      "instruction_id": 2,
+      "pc": 8,
+      "text": "add x3, x3, x2",
+      "status": "stalled",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "EX",
+      "kind": "instruction",
+      "seq": 1,
+      "instruction_id": 1,
+      "pc": 4,
+      "text": "lw x2, 0(x0)",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "MEM",
+      "kind": "instruction",
+      "seq": 0,
+      "instruction_id": 0,
+      "pc": 0,
+      "text": "addi x1, x0, 2",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "WB",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     }
+    ],
+    "pipeline_registers": {
+     "if_id": {
+      "kind": "instruction",
+      "seq": 2,
+      "instruction_id": 2,
+      "text": "add x3, x3, x2",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "pc": 8,
+       "predicted_next_pc": 12,
+       "predicted_taken": null
+      }
+     },
+     "id_ex": {
+      "kind": "bubble",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": "stall",
+      "cause_seq": 2,
+      "fields": {}
+     },
+     "ex_mem": {
+      "kind": "instruction",
+      "seq": 1,
+      "instruction_id": 1,
+      "text": "lw x2, 0(x0)",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "alu_result": 0,
+       "store_value": 0,
+       "branch_taken": null
+      }
+     },
+     "mem_wb": {
+      "kind": "instruction",
+      "seq": 0,
+      "instruction_id": 0,
+      "text": "addi x1, x0, 2",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "value": 2
+      }
+     }
+    },
+    "held_fetch_seq": 3,
+    "registers": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "memory": [
+     {
+      "address": 0,
+      "value": 5
+     }
+    ],
+    "predictor": {
+     "kind": "always_not_taken",
+     "initial_state": null,
+     "index_bits": null,
+     "entries": []
+    },
+    "events": [
+     {
+      "cycle": 4,
+      "explanation": "Load-use data hazard: 'add x3, x3, x2' needs x2, but the load 'lw x2, 0(x0)' has not read the memory yet. Solution: stall.",
+      "type": "hazard",
+      "kind": "load_use",
+      "consumer_seq": 2,
+      "producer_seq": 1,
+      "registers": [
+       2
+      ],
+      "producer_stage": "EX",
+      "resolution": "stall",
+      "forward_path": null
+     },
+     {
+      "cycle": 4,
+      "explanation": "Stall: 'add x3, x3, x2' needs x2, but the load 'lw x2, 0(x0)' is still in EX. The data comes from memory at the end of MEM, so a stall is needed even with forwarding. PC and IF/ID do not change, and a nop (bubble) goes into EX. Stall cycles left: 1.",
+      "type": "stall",
+      "consumer_seq": 2,
+      "producer_seq": 1,
+      "registers": [
+       2
+      ],
+      "producer_stage": "EX",
+      "producer_is_load": true,
+      "reason": "load_use",
+      "remaining_cycles": 1,
+      "held_seqs": [
+       2,
+       3
+      ],
+      "held_registers": [
+       "PC",
+       "IF/ID"
+      ],
+      "bubble_inserted_into": "ID/EX"
+     },
+     {
+      "cycle": 4,
+      "explanation": "'addi x1, x1, -1' is fetched from address 0x000C.",
+      "type": "fetch",
+      "seq": 3,
+      "pc": 12,
+      "instruction_id": 3
+     }
+    ]
+   },
+   {
+    "cycle": 5,
+    "status": "running",
+    "fetch_pc": 12,
+    "next_pc": 16,
+    "stages": [
+     {
+      "stage": "IF",
+      "kind": "instruction",
+      "seq": 3,
+      "instruction_id": 3,
+      "pc": 12,
+      "text": "addi x1, x1, -1",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "ID",
+      "kind": "instruction",
+      "seq": 2,
+      "instruction_id": 2,
+      "pc": 8,
+      "text": "add x3, x3, x2",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "EX",
+      "kind": "bubble",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": "stall",
+      "speculative": false
+     },
+     {
+      "stage": "MEM",
+      "kind": "instruction",
+      "seq": 1,
+      "instruction_id": 1,
+      "pc": 4,
+      "text": "lw x2, 0(x0)",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "WB",
+      "kind": "instruction",
+      "seq": 0,
+      "instruction_id": 0,
+      "pc": 0,
+      "text": "addi x1, x0, 2",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     }
+    ],
+    "pipeline_registers": {
+     "if_id": {
+      "kind": "instruction",
+      "seq": 3,
+      "instruction_id": 3,
+      "text": "addi x1, x1, -1",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "pc": 12,
+       "predicted_next_pc": 16,
+       "predicted_taken": null
+      }
+     },
+     "id_ex": {
+      "kind": "instruction",
+      "seq": 2,
+      "instruction_id": 2,
+      "text": "add x3, x3, x2",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "rs1_value": 0,
+       "rs2_value": 0,
+       "branch_taken": null
+      }
+     },
+     "ex_mem": {
+      "kind": "bubble",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": "stall",
+      "cause_seq": 2,
+      "fields": {}
+     },
+     "mem_wb": {
+      "kind": "instruction",
+      "seq": 1,
+      "instruction_id": 1,
+      "text": "lw x2, 0(x0)",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "value": 5
+      }
+     }
+    },
+    "held_fetch_seq": null,
+    "registers": [
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "memory": [
+     {
+      "address": 0,
+      "value": 5
+     }
+    ],
+    "predictor": {
+     "kind": "always_not_taken",
+     "initial_state": null,
+     "index_bits": null,
+     "entries": []
+    },
+    "events": [
+     {
+      "cycle": 5,
+      "explanation": "'addi x1, x0, 2' writes x1 = 2 (it was 0).",
+      "type": "register_write",
+      "seq": 0,
+      "register": 1,
+      "old": 0,
+      "new": 2,
+      "discarded": false
+     },
+     {
+      "cycle": 5,
+      "explanation": "'addi x1, x0, 2' is finished.",
+      "type": "retire",
+      "seq": 0,
+      "instruction_id": 0
+     },
+     {
+      "cycle": 5,
+      "explanation": "'lw x2, 0(x0)' reads 5 from memory address 0x0000.",
+      "type": "memory_read",
+      "seq": 1,
+      "address": 0,
+      "value": 5
+     },
+     {
+      "cycle": 5,
+      "explanation": "Data hazard: 'add x3, x3, x2' needs x2, but 'lw x2, 0(x0)' has not written it to the registers yet. Solution: forward from WB to EX in the next cycle.",
+      "type": "hazard",
+      "kind": "mem_dependency",
+      "consumer_seq": 2,
+      "producer_seq": 1,
+      "registers": [
+       2
+      ],
+      "producer_stage": "MEM",
+      "resolution": "forward",
+      "forward_path": "MEM/WB->EX"
+     }
+    ]
+   },
+   {
+    "cycle": 6,
+    "status": "running",
+    "fetch_pc": 16,
+    "next_pc": 20,
+    "stages": [
+     {
+      "stage": "IF",
+      "kind": "instruction",
+      "seq": 4,
+      "instruction_id": 4,
+      "pc": 16,
+      "text": "bne x1, x0, loop",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "ID",
+      "kind": "instruction",
+      "seq": 3,
+      "instruction_id": 3,
+      "pc": 12,
+      "text": "addi x1, x1, -1",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "EX",
+      "kind": "instruction",
+      "seq": 2,
+      "instruction_id": 2,
+      "pc": 8,
+      "text": "add x3, x3, x2",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "MEM",
+      "kind": "bubble",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": "stall",
+      "speculative": false
+     },
+     {
+      "stage": "WB",
+      "kind": "instruction",
+      "seq": 1,
+      "instruction_id": 1,
+      "pc": 4,
+      "text": "lw x2, 0(x0)",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     }
+    ],
+    "pipeline_registers": {
+     "if_id": {
+      "kind": "instruction",
+      "seq": 4,
+      "instruction_id": 4,
+      "text": "bne x1, x0, loop",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "pc": 16,
+       "predicted_next_pc": 20,
+       "predicted_taken": false
+      }
+     },
+     "id_ex": {
+      "kind": "instruction",
+      "seq": 3,
+      "instruction_id": 3,
+      "text": "addi x1, x1, -1",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "rs1_value": 2,
+       "rs2_value": 0,
+       "branch_taken": null
+      }
+     },
+     "ex_mem": {
+      "kind": "instruction",
+      "seq": 2,
+      "instruction_id": 2,
+      "text": "add x3, x3, x2",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "alu_result": 5,
+       "store_value": 0,
+       "branch_taken": null
+      }
+     },
+     "mem_wb": {
+      "kind": "bubble",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": "stall",
+      "cause_seq": 2,
+      "fields": {}
+     }
+    },
+    "held_fetch_seq": null,
+    "registers": [
+     0,
+     2,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "memory": [
+     {
+      "address": 0,
+      "value": 5
+     }
+    ],
+    "predictor": {
+     "kind": "always_not_taken",
+     "initial_state": null,
+     "index_bits": null,
+     "entries": []
+    },
+    "events": [
+     {
+      "cycle": 6,
+      "explanation": "'lw x2, 0(x0)' writes x2 = 5 (it was 0).",
+      "type": "register_write",
+      "seq": 1,
+      "register": 2,
+      "old": 0,
+      "new": 5,
+      "discarded": false
+     },
+     {
+      "cycle": 6,
+      "explanation": "'lw x2, 0(x0)' is finished.",
+      "type": "retire",
+      "seq": 1,
+      "instruction_id": 1
+     },
+     {
+      "cycle": 6,
+      "explanation": "Forward from WB to EX: 'add x3, x3, x2' gets x2 = 5 directly from 'lw x2, 0(x0)', before it is written to the registers. No need to wait.",
+      "type": "forward",
+      "consumer_seq": 2,
+      "producer_seq": 1,
+      "register": 2,
+      "operand": "rs2",
+      "value": 5,
+      "path": "MEM/WB->EX"
+     },
+     {
+      "cycle": 6,
+      "explanation": "'bne x1, x0, loop' is fetched from address 0x0010.",
+      "type": "fetch",
+      "seq": 4,
+      "pc": 16,
+      "instruction_id": 4
+     },
+     {
+      "cycle": 6,
+      "explanation": "Prediction for 'bne x1, x0, loop': NOT TAKEN, because this predictor always gives the same answer. The next fetch is from 0x0014.",
+      "type": "branch_predicted",
+      "seq": 4,
+      "pc": 16,
+      "predictor": "always_not_taken",
+      "state": null,
+      "seen": true,
+      "predicted_taken": false,
+      "target_pc": 8,
+      "predicted_next_pc": 20
+     }
+    ]
+   },
+   {
+    "cycle": 7,
+    "status": "draining",
+    "fetch_pc": 20,
+    "next_pc": 24,
+    "stages": [
+     {
+      "stage": "IF",
+      "kind": "instruction",
+      "seq": 5,
+      "instruction_id": 5,
+      "pc": 20,
+      "text": "sw x3, 4(x0)",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": true
+     },
+     {
+      "stage": "ID",
+      "kind": "instruction",
+      "seq": 4,
+      "instruction_id": 4,
+      "pc": 16,
+      "text": "bne x1, x0, loop",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "EX",
+      "kind": "instruction",
+      "seq": 3,
+      "instruction_id": 3,
+      "pc": 12,
+      "text": "addi x1, x1, -1",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "MEM",
+      "kind": "instruction",
+      "seq": 2,
+      "instruction_id": 2,
+      "pc": 8,
+      "text": "add x3, x3, x2",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "WB",
+      "kind": "bubble",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": "stall",
+      "speculative": false
+     }
+    ],
+    "pipeline_registers": {
+     "if_id": {
+      "kind": "instruction",
+      "seq": 5,
+      "instruction_id": 5,
+      "text": "sw x3, 4(x0)",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "pc": 20,
+       "predicted_next_pc": 24,
+       "predicted_taken": null
+      }
+     },
+     "id_ex": {
+      "kind": "instruction",
+      "seq": 4,
+      "instruction_id": 4,
+      "text": "bne x1, x0, loop",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "rs1_value": 2,
+       "rs2_value": 0,
+       "branch_taken": null
+      }
+     },
+     "ex_mem": {
+      "kind": "instruction",
+      "seq": 3,
+      "instruction_id": 3,
+      "text": "addi x1, x1, -1",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "alu_result": 1,
+       "store_value": 0,
+       "branch_taken": null
+      }
+     },
+     "mem_wb": {
+      "kind": "instruction",
+      "seq": 2,
+      "instruction_id": 2,
+      "text": "add x3, x3, x2",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "value": 5
+      }
+     }
+    },
+    "held_fetch_seq": null,
+    "registers": [
+     0,
+     2,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "memory": [
+     {
+      "address": 0,
+      "value": 5
+     }
+    ],
+    "predictor": {
+     "kind": "always_not_taken",
+     "initial_state": null,
+     "index_bits": null,
+     "entries": []
+    },
+    "events": [
+     {
+      "cycle": 7,
+      "explanation": "Data hazard: 'bne x1, x0, loop' needs x1, but 'addi x1, x1, -1' has not written it to the registers yet. Solution: forward from MEM to EX in the next cycle.",
+      "type": "hazard",
+      "kind": "ex_dependency",
+      "consumer_seq": 4,
+      "producer_seq": 3,
+      "registers": [
+       1
+      ],
+      "producer_stage": "EX",
+      "resolution": "forward",
+      "forward_path": "EX/MEM->EX"
+     },
+     {
+      "cycle": 7,
+      "explanation": "'sw x3, 4(x0)' is fetched from address 0x0014.",
+      "type": "fetch",
+      "seq": 5,
+      "pc": 20,
+      "instruction_id": 5
+     }
+    ]
+   },
+   {
+    "cycle": 8,
+    "status": "running",
+    "fetch_pc": 24,
+    "next_pc": 8,
+    "stages": [
+     {
+      "stage": "IF",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "ID",
+      "kind": "instruction",
+      "seq": 5,
+      "instruction_id": 5,
+      "pc": 20,
+      "text": "sw x3, 4(x0)",
+      "status": "squashed",
+      "bubble_reason": null,
+      "speculative": true
+     },
+     {
+      "stage": "EX",
+      "kind": "instruction",
+      "seq": 4,
+      "instruction_id": 4,
+      "pc": 16,
+      "text": "bne x1, x0, loop",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "MEM",
+      "kind": "instruction",
+      "seq": 3,
+      "instruction_id": 3,
+      "pc": 12,
+      "text": "addi x1, x1, -1",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "WB",
+      "kind": "instruction",
+      "seq": 2,
+      "instruction_id": 2,
+      "pc": 8,
+      "text": "add x3, x3, x2",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     }
+    ],
+    "pipeline_registers": {
+     "if_id": {
+      "kind": "bubble",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": "flush",
+      "cause_seq": 4,
+      "fields": {}
+     },
+     "id_ex": {
+      "kind": "bubble",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": "flush",
+      "cause_seq": 4,
+      "fields": {}
+     },
+     "ex_mem": {
+      "kind": "instruction",
+      "seq": 4,
+      "instruction_id": 4,
+      "text": "bne x1, x0, loop",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "alu_result": 0,
+       "store_value": 0,
+       "branch_taken": true
+      }
+     },
+     "mem_wb": {
+      "kind": "instruction",
+      "seq": 3,
+      "instruction_id": 3,
+      "text": "addi x1, x1, -1",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "value": 1
+      }
+     }
+    },
+    "held_fetch_seq": null,
+    "registers": [
+     0,
+     2,
+     5,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "memory": [
+     {
+      "address": 0,
+      "value": 5
+     }
+    ],
+    "predictor": {
+     "kind": "always_not_taken",
+     "initial_state": null,
+     "index_bits": null,
+     "entries": []
+    },
+    "events": [
+     {
+      "cycle": 8,
+      "explanation": "'add x3, x3, x2' writes x3 = 5 (it was 0).",
+      "type": "register_write",
+      "seq": 2,
+      "register": 3,
+      "old": 0,
+      "new": 5,
+      "discarded": false
+     },
+     {
+      "cycle": 8,
+      "explanation": "'add x3, x3, x2' is finished.",
+      "type": "retire",
+      "seq": 2,
+      "instruction_id": 2
+     },
+     {
+      "cycle": 8,
+      "explanation": "Forward from MEM to EX: 'bne x1, x0, loop' gets x1 = 1 directly from 'addi x1, x1, -1', before it is written to the registers. No need to wait.",
+      "type": "forward",
+      "consumer_seq": 4,
+      "producer_seq": 3,
+      "register": 1,
+      "operand": "rs1",
+      "value": 1,
+      "path": "EX/MEM->EX"
+     },
+     {
+      "cycle": 8,
+      "explanation": "'bne x1, x0, loop' is checked in EX: x1 is 1 and x0 is 0, so the branch is TAKEN. The prediction was NOT TAKEN: WRONG.",
+      "type": "branch_resolved",
+      "seq": 4,
+      "pc": 16,
+      "stage": "EX",
+      "predictor": "always_not_taken",
+      "fetch_cycle": 6,
+      "state_at_prediction": null,
+      "predicted_taken": false,
+      "predicted_next_pc": 20,
+      "actual_taken": true,
+      "correct": false,
+      "target_pc": 8,
+      "actual_next_pc": 8,
+      "redirected": true,
+      "recovery_pc": 8,
+      "recovery_cycle": 9,
+      "flushed_seqs": [
+       5
+      ],
+      "state_before_update": null,
+      "state_after_update": null,
+      "lhs": 1,
+      "rhs": 0
+     },
+     {
+      "cycle": 8,
+      "explanation": "Flush: the prediction for 'bne x1, x0, loop' was wrong, so 'sw x3, 4(x0)' came from the wrong path and is removed. They never change registers or memory. The correct fetch is from 0x0008 (loop) in cycle 9.",
+      "type": "flush",
+      "branch_seq": 4,
+      "resolution_stage": "EX",
+      "squashed_seqs": [
+       5
+      ],
+      "flushed_stages": [
+       "IF",
+       "ID"
+      ],
+      "redirect_pc": 8,
+      "recovery_cycle": 9
+     }
+    ]
+   },
+   {
+    "cycle": 9,
+    "status": "running",
+    "fetch_pc": 8,
+    "next_pc": 12,
+    "stages": [
+     {
+      "stage": "IF",
+      "kind": "instruction",
+      "seq": 6,
+      "instruction_id": 2,
+      "pc": 8,
+      "text": "add x3, x3, x2",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "ID",
+      "kind": "bubble",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": "flush",
+      "speculative": false
+     },
+     {
+      "stage": "EX",
+      "kind": "bubble",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": "flush",
+      "speculative": false
+     },
+     {
+      "stage": "MEM",
+      "kind": "instruction",
+      "seq": 4,
+      "instruction_id": 4,
+      "pc": 16,
+      "text": "bne x1, x0, loop",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "WB",
+      "kind": "instruction",
+      "seq": 3,
+      "instruction_id": 3,
+      "pc": 12,
+      "text": "addi x1, x1, -1",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     }
+    ],
+    "pipeline_registers": {
+     "if_id": {
+      "kind": "instruction",
+      "seq": 6,
+      "instruction_id": 2,
+      "text": "add x3, x3, x2",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "pc": 8,
+       "predicted_next_pc": 12,
+       "predicted_taken": null
+      }
+     },
+     "id_ex": {
+      "kind": "bubble",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": "flush",
+      "cause_seq": 4,
+      "fields": {}
+     },
+     "ex_mem": {
+      "kind": "bubble",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": "flush",
+      "cause_seq": 4,
+      "fields": {}
+     },
+     "mem_wb": {
+      "kind": "instruction",
+      "seq": 4,
+      "instruction_id": 4,
+      "text": "bne x1, x0, loop",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "value": 0
+      }
+     }
+    },
+    "held_fetch_seq": null,
+    "registers": [
+     0,
+     1,
+     5,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "memory": [
+     {
+      "address": 0,
+      "value": 5
+     }
+    ],
+    "predictor": {
+     "kind": "always_not_taken",
+     "initial_state": null,
+     "index_bits": null,
+     "entries": []
+    },
+    "events": [
+     {
+      "cycle": 9,
+      "explanation": "'addi x1, x1, -1' writes x1 = 1 (it was 2).",
+      "type": "register_write",
+      "seq": 3,
+      "register": 1,
+      "old": 2,
+      "new": 1,
+      "discarded": false
+     },
+     {
+      "cycle": 9,
+      "explanation": "'addi x1, x1, -1' is finished.",
+      "type": "retire",
+      "seq": 3,
+      "instruction_id": 3
+     },
+     {
+      "cycle": 9,
+      "explanation": "'add x3, x3, x2' is fetched from address 0x0008.",
+      "type": "fetch",
+      "seq": 6,
+      "pc": 8,
+      "instruction_id": 2
+     }
+    ]
+   },
+   {
+    "cycle": 10,
+    "status": "running",
+    "fetch_pc": 12,
+    "next_pc": 16,
+    "stages": [
+     {
+      "stage": "IF",
+      "kind": "instruction",
+      "seq": 7,
+      "instruction_id": 3,
+      "pc": 12,
+      "text": "addi x1, x1, -1",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "ID",
+      "kind": "instruction",
+      "seq": 6,
+      "instruction_id": 2,
+      "pc": 8,
+      "text": "add x3, x3, x2",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "EX",
+      "kind": "bubble",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": "flush",
+      "speculative": false
+     },
+     {
+      "stage": "MEM",
+      "kind": "bubble",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": "flush",
+      "speculative": false
+     },
+     {
+      "stage": "WB",
+      "kind": "instruction",
+      "seq": 4,
+      "instruction_id": 4,
+      "pc": 16,
+      "text": "bne x1, x0, loop",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     }
+    ],
+    "pipeline_registers": {
+     "if_id": {
+      "kind": "instruction",
+      "seq": 7,
+      "instruction_id": 3,
+      "text": "addi x1, x1, -1",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "pc": 12,
+       "predicted_next_pc": 16,
+       "predicted_taken": null
+      }
+     },
+     "id_ex": {
+      "kind": "instruction",
+      "seq": 6,
+      "instruction_id": 2,
+      "text": "add x3, x3, x2",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "rs1_value": 5,
+       "rs2_value": 5,
+       "branch_taken": null
+      }
+     },
+     "ex_mem": {
+      "kind": "bubble",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": "flush",
+      "cause_seq": 4,
+      "fields": {}
+     },
+     "mem_wb": {
+      "kind": "bubble",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": "flush",
+      "cause_seq": 4,
+      "fields": {}
+     }
+    },
+    "held_fetch_seq": null,
+    "registers": [
+     0,
+     1,
+     5,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "memory": [
+     {
+      "address": 0,
+      "value": 5
+     }
+    ],
+    "predictor": {
+     "kind": "always_not_taken",
+     "initial_state": null,
+     "index_bits": null,
+     "entries": []
+    },
+    "events": [
+     {
+      "cycle": 10,
+      "explanation": "'bne x1, x0, loop' is finished.",
+      "type": "retire",
+      "seq": 4,
+      "instruction_id": 4
+     },
+     {
+      "cycle": 10,
+      "explanation": "'addi x1, x1, -1' is fetched from address 0x000C.",
+      "type": "fetch",
+      "seq": 7,
+      "pc": 12,
+      "instruction_id": 3
+     }
+    ]
+   },
+   {
+    "cycle": 11,
+    "status": "running",
+    "fetch_pc": 16,
+    "next_pc": 20,
+    "stages": [
+     {
+      "stage": "IF",
+      "kind": "instruction",
+      "seq": 8,
+      "instruction_id": 4,
+      "pc": 16,
+      "text": "bne x1, x0, loop",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "ID",
+      "kind": "instruction",
+      "seq": 7,
+      "instruction_id": 3,
+      "pc": 12,
+      "text": "addi x1, x1, -1",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "EX",
+      "kind": "instruction",
+      "seq": 6,
+      "instruction_id": 2,
+      "pc": 8,
+      "text": "add x3, x3, x2",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "MEM",
+      "kind": "bubble",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": "flush",
+      "speculative": false
+     },
+     {
+      "stage": "WB",
+      "kind": "bubble",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": "flush",
+      "speculative": false
+     }
+    ],
+    "pipeline_registers": {
+     "if_id": {
+      "kind": "instruction",
+      "seq": 8,
+      "instruction_id": 4,
+      "text": "bne x1, x0, loop",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "pc": 16,
+       "predicted_next_pc": 20,
+       "predicted_taken": false
+      }
+     },
+     "id_ex": {
+      "kind": "instruction",
+      "seq": 7,
+      "instruction_id": 3,
+      "text": "addi x1, x1, -1",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "rs1_value": 1,
+       "rs2_value": 0,
+       "branch_taken": null
+      }
+     },
+     "ex_mem": {
+      "kind": "instruction",
+      "seq": 6,
+      "instruction_id": 2,
+      "text": "add x3, x3, x2",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "alu_result": 10,
+       "store_value": 0,
+       "branch_taken": null
+      }
+     },
+     "mem_wb": {
+      "kind": "bubble",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": "flush",
+      "cause_seq": 4,
+      "fields": {}
+     }
+    },
+    "held_fetch_seq": null,
+    "registers": [
+     0,
+     1,
+     5,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "memory": [
+     {
+      "address": 0,
+      "value": 5
+     }
+    ],
+    "predictor": {
+     "kind": "always_not_taken",
+     "initial_state": null,
+     "index_bits": null,
+     "entries": []
+    },
+    "events": [
+     {
+      "cycle": 11,
+      "explanation": "'bne x1, x0, loop' is fetched from address 0x0010.",
+      "type": "fetch",
+      "seq": 8,
+      "pc": 16,
+      "instruction_id": 4
+     },
+     {
+      "cycle": 11,
+      "explanation": "Prediction for 'bne x1, x0, loop': NOT TAKEN, because this predictor always gives the same answer. The next fetch is from 0x0014.",
+      "type": "branch_predicted",
+      "seq": 8,
+      "pc": 16,
+      "predictor": "always_not_taken",
+      "state": null,
+      "seen": true,
+      "predicted_taken": false,
+      "target_pc": 8,
+      "predicted_next_pc": 20
+     }
+    ]
+   },
+   {
+    "cycle": 12,
+    "status": "draining",
+    "fetch_pc": 20,
+    "next_pc": 24,
+    "stages": [
+     {
+      "stage": "IF",
+      "kind": "instruction",
+      "seq": 9,
+      "instruction_id": 5,
+      "pc": 20,
+      "text": "sw x3, 4(x0)",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": true
+     },
+     {
+      "stage": "ID",
+      "kind": "instruction",
+      "seq": 8,
+      "instruction_id": 4,
+      "pc": 16,
+      "text": "bne x1, x0, loop",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "EX",
+      "kind": "instruction",
+      "seq": 7,
+      "instruction_id": 3,
+      "pc": 12,
+      "text": "addi x1, x1, -1",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "MEM",
+      "kind": "instruction",
+      "seq": 6,
+      "instruction_id": 2,
+      "pc": 8,
+      "text": "add x3, x3, x2",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "WB",
+      "kind": "bubble",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": "flush",
+      "speculative": false
+     }
+    ],
+    "pipeline_registers": {
+     "if_id": {
+      "kind": "instruction",
+      "seq": 9,
+      "instruction_id": 5,
+      "text": "sw x3, 4(x0)",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "pc": 20,
+       "predicted_next_pc": 24,
+       "predicted_taken": null
+      }
+     },
+     "id_ex": {
+      "kind": "instruction",
+      "seq": 8,
+      "instruction_id": 4,
+      "text": "bne x1, x0, loop",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "rs1_value": 1,
+       "rs2_value": 0,
+       "branch_taken": null
+      }
+     },
+     "ex_mem": {
+      "kind": "instruction",
+      "seq": 7,
+      "instruction_id": 3,
+      "text": "addi x1, x1, -1",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "alu_result": 0,
+       "store_value": 0,
+       "branch_taken": null
+      }
+     },
+     "mem_wb": {
+      "kind": "instruction",
+      "seq": 6,
+      "instruction_id": 2,
+      "text": "add x3, x3, x2",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "value": 10
+      }
+     }
+    },
+    "held_fetch_seq": null,
+    "registers": [
+     0,
+     1,
+     5,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "memory": [
+     {
+      "address": 0,
+      "value": 5
+     }
+    ],
+    "predictor": {
+     "kind": "always_not_taken",
+     "initial_state": null,
+     "index_bits": null,
+     "entries": []
+    },
+    "events": [
+     {
+      "cycle": 12,
+      "explanation": "Data hazard: 'bne x1, x0, loop' needs x1, but 'addi x1, x1, -1' has not written it to the registers yet. Solution: forward from MEM to EX in the next cycle.",
+      "type": "hazard",
+      "kind": "ex_dependency",
+      "consumer_seq": 8,
+      "producer_seq": 7,
+      "registers": [
+       1
+      ],
+      "producer_stage": "EX",
+      "resolution": "forward",
+      "forward_path": "EX/MEM->EX"
+     },
+     {
+      "cycle": 12,
+      "explanation": "'sw x3, 4(x0)' is fetched from address 0x0014.",
+      "type": "fetch",
+      "seq": 9,
+      "pc": 20,
+      "instruction_id": 5
+     }
+    ]
+   },
+   {
+    "cycle": 13,
+    "status": "draining",
+    "fetch_pc": 24,
+    "next_pc": 24,
+    "stages": [
+     {
+      "stage": "IF",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "ID",
+      "kind": "instruction",
+      "seq": 9,
+      "instruction_id": 5,
+      "pc": 20,
+      "text": "sw x3, 4(x0)",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": true
+     },
+     {
+      "stage": "EX",
+      "kind": "instruction",
+      "seq": 8,
+      "instruction_id": 4,
+      "pc": 16,
+      "text": "bne x1, x0, loop",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "MEM",
+      "kind": "instruction",
+      "seq": 7,
+      "instruction_id": 3,
+      "pc": 12,
+      "text": "addi x1, x1, -1",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "WB",
+      "kind": "instruction",
+      "seq": 6,
+      "instruction_id": 2,
+      "pc": 8,
+      "text": "add x3, x3, x2",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     }
+    ],
+    "pipeline_registers": {
+     "if_id": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     },
+     "id_ex": {
+      "kind": "instruction",
+      "seq": 9,
+      "instruction_id": 5,
+      "text": "sw x3, 4(x0)",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "rs1_value": 0,
+       "rs2_value": 10,
+       "branch_taken": null
+      }
+     },
+     "ex_mem": {
+      "kind": "instruction",
+      "seq": 8,
+      "instruction_id": 4,
+      "text": "bne x1, x0, loop",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "alu_result": 0,
+       "store_value": 0,
+       "branch_taken": false
+      }
+     },
+     "mem_wb": {
+      "kind": "instruction",
+      "seq": 7,
+      "instruction_id": 3,
+      "text": "addi x1, x1, -1",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "value": 0
+      }
+     }
+    },
+    "held_fetch_seq": null,
+    "registers": [
+     0,
+     1,
+     5,
+     10,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "memory": [
+     {
+      "address": 0,
+      "value": 5
+     }
+    ],
+    "predictor": {
+     "kind": "always_not_taken",
+     "initial_state": null,
+     "index_bits": null,
+     "entries": []
+    },
+    "events": [
+     {
+      "cycle": 13,
+      "explanation": "'add x3, x3, x2' writes x3 = 10 (it was 5).",
+      "type": "register_write",
+      "seq": 6,
+      "register": 3,
+      "old": 5,
+      "new": 10,
+      "discarded": false
+     },
+     {
+      "cycle": 13,
+      "explanation": "'add x3, x3, x2' is finished.",
+      "type": "retire",
+      "seq": 6,
+      "instruction_id": 2
+     },
+     {
+      "cycle": 13,
+      "explanation": "Forward from MEM to EX: 'bne x1, x0, loop' gets x1 = 0 directly from 'addi x1, x1, -1', before it is written to the registers. No need to wait.",
+      "type": "forward",
+      "consumer_seq": 8,
+      "producer_seq": 7,
+      "register": 1,
+      "operand": "rs1",
+      "value": 0,
+      "path": "EX/MEM->EX"
+     },
+     {
+      "cycle": 13,
+      "explanation": "'bne x1, x0, loop' is checked in EX: x1 is 0 and x0 is 0, so the branch is NOT TAKEN. The prediction was NOT TAKEN: CORRECT.",
+      "type": "branch_resolved",
+      "seq": 8,
+      "pc": 16,
+      "stage": "EX",
+      "predictor": "always_not_taken",
+      "fetch_cycle": 11,
+      "state_at_prediction": null,
+      "predicted_taken": false,
+      "predicted_next_pc": 20,
+      "actual_taken": false,
+      "correct": true,
+      "target_pc": 8,
+      "actual_next_pc": 20,
+      "redirected": false,
+      "recovery_pc": null,
+      "recovery_cycle": null,
+      "flushed_seqs": [],
+      "state_before_update": null,
+      "state_after_update": null,
+      "lhs": 0,
+      "rhs": 0
+     }
+    ]
+   },
+   {
+    "cycle": 14,
+    "status": "draining",
+    "fetch_pc": 24,
+    "next_pc": 24,
+    "stages": [
+     {
+      "stage": "IF",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "ID",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "EX",
+      "kind": "instruction",
+      "seq": 9,
+      "instruction_id": 5,
+      "pc": 20,
+      "text": "sw x3, 4(x0)",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "MEM",
+      "kind": "instruction",
+      "seq": 8,
+      "instruction_id": 4,
+      "pc": 16,
+      "text": "bne x1, x0, loop",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "WB",
+      "kind": "instruction",
+      "seq": 7,
+      "instruction_id": 3,
+      "pc": 12,
+      "text": "addi x1, x1, -1",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     }
+    ],
+    "pipeline_registers": {
+     "if_id": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     },
+     "id_ex": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     },
+     "ex_mem": {
+      "kind": "instruction",
+      "seq": 9,
+      "instruction_id": 5,
+      "text": "sw x3, 4(x0)",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "alu_result": 4,
+       "store_value": 10,
+       "branch_taken": null
+      }
+     },
+     "mem_wb": {
+      "kind": "instruction",
+      "seq": 8,
+      "instruction_id": 4,
+      "text": "bne x1, x0, loop",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "value": 0
+      }
+     }
+    },
+    "held_fetch_seq": null,
+    "registers": [
+     0,
+     0,
+     5,
+     10,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "memory": [
+     {
+      "address": 0,
+      "value": 5
+     }
+    ],
+    "predictor": {
+     "kind": "always_not_taken",
+     "initial_state": null,
+     "index_bits": null,
+     "entries": []
+    },
+    "events": [
+     {
+      "cycle": 14,
+      "explanation": "'addi x1, x1, -1' writes x1 = 0 (it was 1).",
+      "type": "register_write",
+      "seq": 7,
+      "register": 1,
+      "old": 1,
+      "new": 0,
+      "discarded": false
+     },
+     {
+      "cycle": 14,
+      "explanation": "'addi x1, x1, -1' is finished.",
+      "type": "retire",
+      "seq": 7,
+      "instruction_id": 3
+     }
+    ]
+   },
+   {
+    "cycle": 15,
+    "status": "draining",
+    "fetch_pc": 24,
+    "next_pc": 24,
+    "stages": [
+     {
+      "stage": "IF",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "ID",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "EX",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "MEM",
+      "kind": "instruction",
+      "seq": 9,
+      "instruction_id": 5,
+      "pc": 20,
+      "text": "sw x3, 4(x0)",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "WB",
+      "kind": "instruction",
+      "seq": 8,
+      "instruction_id": 4,
+      "pc": 16,
+      "text": "bne x1, x0, loop",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     }
+    ],
+    "pipeline_registers": {
+     "if_id": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     },
+     "id_ex": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     },
+     "ex_mem": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     },
+     "mem_wb": {
+      "kind": "instruction",
+      "seq": 9,
+      "instruction_id": 5,
+      "text": "sw x3, 4(x0)",
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {
+       "value": 0
+      }
+     }
+    },
+    "held_fetch_seq": null,
+    "registers": [
+     0,
+     0,
+     5,
+     10,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "memory": [
+     {
+      "address": 0,
+      "value": 5
+     },
+     {
+      "address": 4,
+      "value": 10
+     }
+    ],
+    "predictor": {
+     "kind": "always_not_taken",
+     "initial_state": null,
+     "index_bits": null,
+     "entries": []
+    },
+    "events": [
+     {
+      "cycle": 15,
+      "explanation": "'bne x1, x0, loop' is finished.",
+      "type": "retire",
+      "seq": 8,
+      "instruction_id": 4
+     },
+     {
+      "cycle": 15,
+      "explanation": "'sw x3, 4(x0)' writes 10 to memory address 0x0004 (it was 0).",
+      "type": "memory_write",
+      "seq": 9,
+      "address": 4,
+      "old": 0,
+      "new": 10
+     }
+    ]
+   },
+   {
+    "cycle": 16,
+    "status": "halted",
+    "fetch_pc": 24,
+    "next_pc": 24,
+    "stages": [
+     {
+      "stage": "IF",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "ID",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "EX",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "MEM",
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "pc": null,
+      "text": null,
+      "status": null,
+      "bubble_reason": null,
+      "speculative": false
+     },
+     {
+      "stage": "WB",
+      "kind": "instruction",
+      "seq": 9,
+      "instruction_id": 5,
+      "pc": 20,
+      "text": "sw x3, 4(x0)",
+      "status": "normal",
+      "bubble_reason": null,
+      "speculative": false
+     }
+    ],
+    "pipeline_registers": {
+     "if_id": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     },
+     "id_ex": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     },
+     "ex_mem": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     },
+     "mem_wb": {
+      "kind": "empty",
+      "seq": null,
+      "instruction_id": null,
+      "text": null,
+      "bubble_reason": null,
+      "cause_seq": null,
+      "fields": {}
+     }
+    },
+    "held_fetch_seq": null,
+    "registers": [
+     0,
+     0,
+     5,
+     10,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "memory": [
+     {
+      "address": 0,
+      "value": 5
+     },
+     {
+      "address": 4,
+      "value": 10
+     }
+    ],
+    "predictor": {
+     "kind": "always_not_taken",
+     "initial_state": null,
+     "index_bits": null,
+     "entries": []
+    },
+    "events": [
+     {
+      "cycle": 16,
+      "explanation": "'sw x3, 4(x0)' is finished.",
+      "type": "retire",
+      "seq": 9,
+      "instruction_id": 5
+     },
+     {
+      "cycle": 16,
+      "explanation": "The program is finished: every instruction has left the pipeline. It took 16 cycles.",
+      "type": "halt",
+      "total_cycles": 16
+     }
+    ]
+   }
+  ]
+ },
+ "timeline": {
+  "simulation_id": "a0e1b50556a64606ae5d27a9e3820963",
+  "cycle": 16,
+  "from_cycle": null,
+  "to_cycle": null,
+  "instructions": [
+   {
+    "seq": 0,
+    "instruction_id": 0,
+    "pc": 0,
+    "text": "addi x1, x0, 2",
+    "fate": "retired",
+    "fetch_cycle": 1,
+    "end_cycle": 5,
+    "squashed_by": null,
+    "visits": [
+     {
+      "cycle": 1,
+      "stage": "IF",
+      "status": "normal"
+     },
+     {
+      "cycle": 2,
+      "stage": "ID",
+      "status": "normal"
+     },
+     {
+      "cycle": 3,
+      "stage": "EX",
+      "status": "normal"
+     },
+     {
+      "cycle": 4,
+      "stage": "MEM",
+      "status": "normal"
+     },
+     {
+      "cycle": 5,
+      "stage": "WB",
+      "status": "normal"
+     }
+    ]
+   },
+   {
+    "seq": 1,
+    "instruction_id": 1,
+    "pc": 4,
+    "text": "lw x2, 0(x0)",
+    "fate": "retired",
+    "fetch_cycle": 2,
+    "end_cycle": 6,
+    "squashed_by": null,
+    "visits": [
+     {
+      "cycle": 2,
+      "stage": "IF",
+      "status": "normal"
+     },
+     {
+      "cycle": 3,
+      "stage": "ID",
+      "status": "normal"
+     },
+     {
+      "cycle": 4,
+      "stage": "EX",
+      "status": "normal"
+     },
+     {
+      "cycle": 5,
+      "stage": "MEM",
+      "status": "normal"
+     },
+     {
+      "cycle": 6,
+      "stage": "WB",
+      "status": "normal"
+     }
+    ]
+   },
+   {
+    "seq": 2,
+    "instruction_id": 2,
+    "pc": 8,
+    "text": "add x3, x3, x2",
+    "fate": "retired",
+    "fetch_cycle": 3,
+    "end_cycle": 8,
+    "squashed_by": null,
+    "visits": [
+     {
+      "cycle": 3,
+      "stage": "IF",
+      "status": "normal"
+     },
+     {
+      "cycle": 4,
+      "stage": "ID",
+      "status": "stalled"
+     },
+     {
+      "cycle": 5,
+      "stage": "ID",
+      "status": "normal"
+     },
+     {
+      "cycle": 6,
+      "stage": "EX",
+      "status": "normal"
+     },
+     {
+      "cycle": 7,
+      "stage": "MEM",
+      "status": "normal"
+     },
+     {
+      "cycle": 8,
+      "stage": "WB",
+      "status": "normal"
+     }
+    ]
+   },
+   {
+    "seq": 3,
+    "instruction_id": 3,
+    "pc": 12,
+    "text": "addi x1, x1, -1",
+    "fate": "retired",
+    "fetch_cycle": 4,
+    "end_cycle": 9,
+    "squashed_by": null,
+    "visits": [
+     {
+      "cycle": 4,
+      "stage": "IF",
+      "status": "stalled"
+     },
+     {
+      "cycle": 5,
+      "stage": "IF",
+      "status": "normal"
+     },
+     {
+      "cycle": 6,
+      "stage": "ID",
+      "status": "normal"
+     },
+     {
+      "cycle": 7,
+      "stage": "EX",
+      "status": "normal"
+     },
+     {
+      "cycle": 8,
+      "stage": "MEM",
+      "status": "normal"
+     },
+     {
+      "cycle": 9,
+      "stage": "WB",
+      "status": "normal"
+     }
+    ]
+   },
+   {
+    "seq": 4,
+    "instruction_id": 4,
+    "pc": 16,
+    "text": "bne x1, x0, loop",
+    "fate": "retired",
+    "fetch_cycle": 6,
+    "end_cycle": 10,
+    "squashed_by": null,
+    "visits": [
+     {
+      "cycle": 6,
+      "stage": "IF",
+      "status": "normal"
+     },
+     {
+      "cycle": 7,
+      "stage": "ID",
+      "status": "normal"
+     },
+     {
+      "cycle": 8,
+      "stage": "EX",
+      "status": "normal"
+     },
+     {
+      "cycle": 9,
+      "stage": "MEM",
+      "status": "normal"
+     },
+     {
+      "cycle": 10,
+      "stage": "WB",
+      "status": "normal"
+     }
+    ]
+   },
+   {
+    "seq": 5,
+    "instruction_id": 5,
+    "pc": 20,
+    "text": "sw x3, 4(x0)",
+    "fate": "squashed",
+    "fetch_cycle": 7,
+    "end_cycle": 8,
+    "squashed_by": 4,
+    "visits": [
+     {
+      "cycle": 7,
+      "stage": "IF",
+      "status": "normal"
+     },
+     {
+      "cycle": 8,
+      "stage": "ID",
+      "status": "squashed"
+     }
+    ]
+   },
+   {
+    "seq": 6,
+    "instruction_id": 2,
+    "pc": 8,
+    "text": "add x3, x3, x2",
+    "fate": "retired",
+    "fetch_cycle": 9,
+    "end_cycle": 13,
+    "squashed_by": null,
+    "visits": [
+     {
+      "cycle": 9,
+      "stage": "IF",
+      "status": "normal"
+     },
+     {
+      "cycle": 10,
+      "stage": "ID",
+      "status": "normal"
+     },
+     {
+      "cycle": 11,
+      "stage": "EX",
+      "status": "normal"
+     },
+     {
+      "cycle": 12,
+      "stage": "MEM",
+      "status": "normal"
+     },
+     {
+      "cycle": 13,
+      "stage": "WB",
+      "status": "normal"
+     }
+    ]
+   },
+   {
+    "seq": 7,
+    "instruction_id": 3,
+    "pc": 12,
+    "text": "addi x1, x1, -1",
+    "fate": "retired",
+    "fetch_cycle": 10,
+    "end_cycle": 14,
+    "squashed_by": null,
+    "visits": [
+     {
+      "cycle": 10,
+      "stage": "IF",
+      "status": "normal"
+     },
+     {
+      "cycle": 11,
+      "stage": "ID",
+      "status": "normal"
+     },
+     {
+      "cycle": 12,
+      "stage": "EX",
+      "status": "normal"
+     },
+     {
+      "cycle": 13,
+      "stage": "MEM",
+      "status": "normal"
+     },
+     {
+      "cycle": 14,
+      "stage": "WB",
+      "status": "normal"
+     }
+    ]
+   },
+   {
+    "seq": 8,
+    "instruction_id": 4,
+    "pc": 16,
+    "text": "bne x1, x0, loop",
+    "fate": "retired",
+    "fetch_cycle": 11,
+    "end_cycle": 15,
+    "squashed_by": null,
+    "visits": [
+     {
+      "cycle": 11,
+      "stage": "IF",
+      "status": "normal"
+     },
+     {
+      "cycle": 12,
+      "stage": "ID",
+      "status": "normal"
+     },
+     {
+      "cycle": 13,
+      "stage": "EX",
+      "status": "normal"
+     },
+     {
+      "cycle": 14,
+      "stage": "MEM",
+      "status": "normal"
+     },
+     {
+      "cycle": 15,
+      "stage": "WB",
+      "status": "normal"
+     }
+    ]
+   },
+   {
+    "seq": 9,
+    "instruction_id": 5,
+    "pc": 20,
+    "text": "sw x3, 4(x0)",
+    "fate": "retired",
+    "fetch_cycle": 12,
+    "end_cycle": 16,
+    "squashed_by": null,
+    "visits": [
+     {
+      "cycle": 12,
+      "stage": "IF",
+      "status": "normal"
+     },
+     {
+      "cycle": 13,
+      "stage": "ID",
+      "status": "normal"
+     },
+     {
+      "cycle": 14,
+      "stage": "EX",
+      "status": "normal"
+     },
+     {
+      "cycle": 15,
+      "stage": "MEM",
+      "status": "normal"
+     },
+     {
+      "cycle": 16,
+      "stage": "WB",
+      "status": "normal"
+     }
+    ]
+   }
+  ],
+  "ghosts": [
+   {
+    "seq": 5,
+    "instruction_id": 5,
+    "text": "sw x3, 4(x0)",
+    "pc": 20,
+    "squashed_by_seq": 4,
+    "squashed_by_pc": 16,
+    "squashed_by_text": "bne x1, x0, loop",
+    "fetch_cycle": 7,
+    "squash_cycle": 8,
+    "squashed_in_stage": "ID",
+    "status": "squashed",
+    "visits": [
+     {
+      "cycle": 7,
+      "stage": "IF",
+      "status": "normal"
+     },
+     {
+      "cycle": 8,
+      "stage": "ID",
+      "status": "squashed"
+     }
+    ]
+   }
+  ],
+  "branches": [
+   {
+    "cycle": 8,
+    "explanation": "'bne x1, x0, loop' is checked in EX: x1 is 1 and x0 is 0, so the branch is TAKEN. The prediction was NOT TAKEN: WRONG.",
+    "type": "branch_resolved",
+    "seq": 4,
+    "pc": 16,
+    "stage": "EX",
+    "predictor": "always_not_taken",
+    "fetch_cycle": 6,
+    "state_at_prediction": null,
+    "predicted_taken": false,
+    "predicted_next_pc": 20,
+    "actual_taken": true,
+    "correct": false,
+    "target_pc": 8,
+    "actual_next_pc": 8,
+    "redirected": true,
+    "recovery_pc": 8,
+    "recovery_cycle": 9,
+    "flushed_seqs": [
+     5
+    ],
+    "state_before_update": null,
+    "state_after_update": null,
+    "lhs": 1,
+    "rhs": 0
+   },
+   {
+    "cycle": 13,
+    "explanation": "'bne x1, x0, loop' is checked in EX: x1 is 0 and x0 is 0, so the branch is NOT TAKEN. The prediction was NOT TAKEN: CORRECT.",
+    "type": "branch_resolved",
+    "seq": 8,
+    "pc": 16,
+    "stage": "EX",
+    "predictor": "always_not_taken",
+    "fetch_cycle": 11,
+    "state_at_prediction": null,
+    "predicted_taken": false,
+    "predicted_next_pc": 20,
+    "actual_taken": false,
+    "correct": true,
+    "target_pc": 8,
+    "actual_next_pc": 20,
+    "redirected": false,
+    "recovery_pc": null,
+    "recovery_cycle": null,
+    "flushed_seqs": [],
+    "state_before_update": null,
+    "state_after_update": null,
+    "lhs": 0,
+    "rhs": 0
+   }
+  ]
+ },
+ "finishedError": {
+  "error": {
+   "code": "simulation_finished",
+   "message": "The simulation has already finished (halted); reset or rewind it to continue.",
+   "diagnostics": null,
+   "details": null
+  }
+ },
+ "rewound": {
+  "simulation_id": "a0e1b50556a64606ae5d27a9e3820963",
+  "status": "draining",
+  "cycle": 15,
+  "finished": false,
+  "config": {
+   "forwarding": true,
+   "predictor": "always_not_taken",
+   "predictor_initial_state": null,
+   "predictor_index_bits": null,
+   "branch_resolution_stage": "EX",
+   "max_cycles": 5000,
+   "data_memory_size": 4096,
+   "initial_registers": {},
+   "initial_memory": {
+    "0": 5
+   }
+  },
+  "history": {
+   "first_cycle": 0,
+   "last_cycle": 15
+  },
+  "snapshot": {
+   "cycle": 15,
+   "status": "draining",
+   "fetch_pc": 24,
+   "next_pc": 24,
+   "stages": [
+    {
+     "stage": "IF",
+     "kind": "empty",
+     "seq": null,
+     "instruction_id": null,
+     "pc": null,
+     "text": null,
+     "status": null,
+     "bubble_reason": null,
+     "speculative": false
+    },
+    {
+     "stage": "ID",
+     "kind": "empty",
+     "seq": null,
+     "instruction_id": null,
+     "pc": null,
+     "text": null,
+     "status": null,
+     "bubble_reason": null,
+     "speculative": false
+    },
+    {
+     "stage": "EX",
+     "kind": "empty",
+     "seq": null,
+     "instruction_id": null,
+     "pc": null,
+     "text": null,
+     "status": null,
+     "bubble_reason": null,
+     "speculative": false
+    },
+    {
+     "stage": "MEM",
+     "kind": "instruction",
+     "seq": 9,
+     "instruction_id": 5,
+     "pc": 20,
+     "text": "sw x3, 4(x0)",
+     "status": "normal",
+     "bubble_reason": null,
+     "speculative": false
+    },
+    {
+     "stage": "WB",
+     "kind": "instruction",
+     "seq": 8,
+     "instruction_id": 4,
+     "pc": 16,
+     "text": "bne x1, x0, loop",
+     "status": "normal",
+     "bubble_reason": null,
+     "speculative": false
+    }
+   ],
+   "pipeline_registers": {
+    "if_id": {
+     "kind": "empty",
+     "seq": null,
+     "instruction_id": null,
+     "text": null,
+     "bubble_reason": null,
+     "cause_seq": null,
+     "fields": {}
+    },
+    "id_ex": {
+     "kind": "empty",
+     "seq": null,
+     "instruction_id": null,
+     "text": null,
+     "bubble_reason": null,
+     "cause_seq": null,
+     "fields": {}
+    },
+    "ex_mem": {
+     "kind": "empty",
+     "seq": null,
+     "instruction_id": null,
+     "text": null,
+     "bubble_reason": null,
+     "cause_seq": null,
+     "fields": {}
+    },
+    "mem_wb": {
+     "kind": "instruction",
+     "seq": 9,
+     "instruction_id": 5,
+     "text": "sw x3, 4(x0)",
+     "bubble_reason": null,
+     "cause_seq": null,
+     "fields": {
+      "value": 0
+     }
+    }
+   },
+   "held_fetch_seq": null,
+   "registers": [
+    0,
+    0,
+    5,
+    10,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "memory": [
+    {
+     "address": 0,
+     "value": 5
+    },
+    {
+     "address": 4,
+     "value": 10
+    }
+   ],
+   "predictor": {
+    "kind": "always_not_taken",
+    "initial_state": null,
+    "index_bits": null,
+    "entries": []
+   },
+   "events": [
+    {
+     "cycle": 15,
+     "explanation": "'bne x1, x0, loop' is finished.",
+     "type": "retire",
+     "seq": 8,
+     "instruction_id": 4
+    },
+    {
+     "cycle": 15,
+     "explanation": "'sw x3, 4(x0)' writes 10 to memory address 0x0004 (it was 0).",
+     "type": "memory_write",
+     "seq": 9,
+     "address": 4,
+     "old": 0,
+     "new": 10
+    }
+   ]
+  },
+  "metrics": {
+   "total_cycles": 15,
+   "retired_instructions": 8,
+   "cpi": 1.875,
+   "ipc": 0.5333333333333333,
+   "steady_state_cpi": 1.375,
+   "data_hazard_stalls": 1,
+   "load_use_stalls": 1,
+   "wrong_path_stalls": 0,
+   "control_hazard_stalls": 2,
+   "branch_recovery_cycles": 2,
+   "bubble_count": 3,
+   "branch_count": 2,
+   "taken_branches": 1,
+   "correct_predictions": 1,
+   "incorrect_predictions": 1,
+   "prediction_accuracy": 0.5,
+   "redirects": 1,
+   "wrong_path_instructions_squashed": 1,
+   "forwards_ex_mem_to_ex": 2,
+   "forwards_mem_wb_to_ex": 1,
+   "forwards_ex_mem_to_id": 0,
+   "partial": true
+  },
+  "reference_match": null
+ },
+ "reset": {
+  "simulation_id": "a0e1b50556a64606ae5d27a9e3820963",
+  "status": "ready",
+  "cycle": 0,
+  "finished": false,
+  "config": {
+   "forwarding": true,
+   "predictor": "always_not_taken",
+   "predictor_initial_state": null,
+   "predictor_index_bits": null,
+   "branch_resolution_stage": "EX",
+   "max_cycles": 5000,
+   "data_memory_size": 4096,
+   "initial_registers": {},
+   "initial_memory": {
+    "0": 5
+   }
+  },
+  "history": {
+   "first_cycle": 0,
+   "last_cycle": 0
+  },
+  "snapshot": {
+   "cycle": 0,
+   "status": "ready",
+   "fetch_pc": 0,
+   "next_pc": 0,
+   "stages": [
+    {
+     "stage": "IF",
+     "kind": "empty",
+     "seq": null,
+     "instruction_id": null,
+     "pc": null,
+     "text": null,
+     "status": null,
+     "bubble_reason": null,
+     "speculative": false
+    },
+    {
+     "stage": "ID",
+     "kind": "empty",
+     "seq": null,
+     "instruction_id": null,
+     "pc": null,
+     "text": null,
+     "status": null,
+     "bubble_reason": null,
+     "speculative": false
+    },
+    {
+     "stage": "EX",
+     "kind": "empty",
+     "seq": null,
+     "instruction_id": null,
+     "pc": null,
+     "text": null,
+     "status": null,
+     "bubble_reason": null,
+     "speculative": false
+    },
+    {
+     "stage": "MEM",
+     "kind": "empty",
+     "seq": null,
+     "instruction_id": null,
+     "pc": null,
+     "text": null,
+     "status": null,
+     "bubble_reason": null,
+     "speculative": false
+    },
+    {
+     "stage": "WB",
+     "kind": "empty",
+     "seq": null,
+     "instruction_id": null,
+     "pc": null,
+     "text": null,
+     "status": null,
+     "bubble_reason": null,
+     "speculative": false
+    }
+   ],
+   "pipeline_registers": {
+    "if_id": {
+     "kind": "empty",
+     "seq": null,
+     "instruction_id": null,
+     "text": null,
+     "bubble_reason": null,
+     "cause_seq": null,
+     "fields": {}
+    },
+    "id_ex": {
+     "kind": "empty",
+     "seq": null,
+     "instruction_id": null,
+     "text": null,
+     "bubble_reason": null,
+     "cause_seq": null,
+     "fields": {}
+    },
+    "ex_mem": {
+     "kind": "empty",
+     "seq": null,
+     "instruction_id": null,
+     "text": null,
+     "bubble_reason": null,
+     "cause_seq": null,
+     "fields": {}
+    },
+    "mem_wb": {
+     "kind": "empty",
+     "seq": null,
+     "instruction_id": null,
+     "text": null,
+     "bubble_reason": null,
+     "cause_seq": null,
+     "fields": {}
+    }
+   },
+   "held_fetch_seq": null,
+   "registers": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "memory": [
+    {
+     "address": 0,
+     "value": 5
+    }
+   ],
+   "predictor": {
+    "kind": "always_not_taken",
+    "initial_state": null,
+    "index_bits": null,
+    "entries": []
+   },
+   "events": []
+  },
+  "metrics": {
+   "total_cycles": 0,
+   "retired_instructions": 0,
+   "cpi": null,
+   "ipc": null,
+   "steady_state_cpi": null,
+   "data_hazard_stalls": 0,
+   "load_use_stalls": 0,
+   "wrong_path_stalls": 0,
+   "control_hazard_stalls": 0,
+   "branch_recovery_cycles": 0,
+   "bubble_count": 0,
+   "branch_count": 0,
+   "taken_branches": 0,
+   "correct_predictions": 0,
+   "incorrect_predictions": 0,
+   "prediction_accuracy": null,
+   "redirects": 0,
+   "wrong_path_instructions_squashed": 0,
+   "forwards_ex_mem_to_ex": 0,
+   "forwards_mem_wb_to_ex": 0,
+   "forwards_ex_mem_to_id": 0,
+   "partial": true
+  },
+  "reference_match": null
+ },
+ "validateOk": {
+  "valid": true,
+  "program": {
+   "instructions": [
+    {
+     "id": 0,
+     "pc": 0,
+     "opcode": "addi",
+     "format": "I",
+     "rd": 1,
+     "rs1": 0,
+     "rs2": null,
+     "imm": 2,
+     "target_label": null,
+     "target_pc": null,
+     "text": "addi x1, x0, 2",
+     "source_text": "addi x1, x0, 2",
+     "line": 1
+    },
+    {
+     "id": 1,
+     "pc": 4,
+     "opcode": "lw",
+     "format": "I",
+     "rd": 2,
+     "rs1": 0,
+     "rs2": null,
+     "imm": 0,
+     "target_label": null,
+     "target_pc": null,
+     "text": "lw x2, 0(x0)",
+     "source_text": "lw   x2, 0(x0)",
+     "line": 2
+    },
+    {
+     "id": 2,
+     "pc": 8,
+     "opcode": "add",
+     "format": "R",
+     "rd": 3,
+     "rs1": 3,
+     "rs2": 2,
+     "imm": null,
+     "target_label": null,
+     "target_pc": null,
+     "text": "add x3, x3, x2",
+     "source_text": "add  x3, x3, x2",
+     "line": 4
+    },
+    {
+     "id": 3,
+     "pc": 12,
+     "opcode": "addi",
+     "format": "I",
+     "rd": 1,
+     "rs1": 1,
+     "rs2": null,
+     "imm": -1,
+     "target_label": null,
+     "target_pc": null,
+     "text": "addi x1, x1, -1",
+     "source_text": "addi x1, x1, -1",
+     "line": 5
+    },
+    {
+     "id": 4,
+     "pc": 16,
+     "opcode": "bne",
+     "format": "B",
+     "rd": null,
+     "rs1": 1,
+     "rs2": 0,
+     "imm": -8,
+     "target_label": "loop",
+     "target_pc": 8,
+     "text": "bne x1, x0, loop",
+     "source_text": "bne  x1, x0, loop",
+     "line": 6
+    },
+    {
+     "id": 5,
+     "pc": 20,
+     "opcode": "sw",
+     "format": "S",
+     "rd": null,
+     "rs1": 0,
+     "rs2": 3,
+     "imm": 4,
+     "target_label": null,
+     "target_pc": null,
+     "text": "sw x3, 4(x0)",
+     "source_text": "sw   x3, 4(x0)",
+     "line": 7
+    }
+   ],
+   "labels": {
+    "loop": 8
+   },
+   "end_pc": 24
+  },
+  "diagnostics": []
+ },
+ "validateError": {
+  "valid": false,
+  "program": null,
+  "diagnostics": [
+   {
+    "line": 1,
+    "column": 5,
+    "end_column": 11,
+    "severity": "error",
+    "code": "operand_count",
+    "message": "'add' expects 3 operands (add rd, rs1, rs2) but 2 were given."
+   },
+   {
+    "line": 2,
+    "column": 1,
+    "end_column": 4,
+    "severity": "error",
+    "code": "unknown_mnemonic",
+    "message": "Unknown instruction 'mul'."
+   }
+  ]
+ },
+ "assemblyError": {
+  "error": {
+   "code": "assembly_error",
+   "message": "The program contains 2 errors.",
+   "diagnostics": [
+    {
+     "line": 1,
+     "column": 5,
+     "end_column": 11,
+     "severity": "error",
+     "code": "operand_count",
+     "message": "'add' expects 3 operands (add rd, rs1, rs2) but 2 were given."
+    },
+    {
+     "line": 2,
+     "column": 1,
+     "end_column": 4,
+     "severity": "error",
+     "code": "unknown_mnemonic",
+     "message": "Unknown instruction 'mul'."
+    }
+   ],
+   "details": null
+  }
+ },
+ "compare": {
+  "program": {
+   "instructions": [
+    {
+     "id": 0,
+     "pc": 0,
+     "opcode": "addi",
+     "format": "I",
+     "rd": 1,
+     "rs1": 0,
+     "rs2": null,
+     "imm": 2,
+     "target_label": null,
+     "target_pc": null,
+     "text": "addi x1, x0, 2",
+     "source_text": "addi x1, x0, 2",
+     "line": 1
+    },
+    {
+     "id": 1,
+     "pc": 4,
+     "opcode": "lw",
+     "format": "I",
+     "rd": 2,
+     "rs1": 0,
+     "rs2": null,
+     "imm": 0,
+     "target_label": null,
+     "target_pc": null,
+     "text": "lw x2, 0(x0)",
+     "source_text": "lw   x2, 0(x0)",
+     "line": 2
+    },
+    {
+     "id": 2,
+     "pc": 8,
+     "opcode": "add",
+     "format": "R",
+     "rd": 3,
+     "rs1": 3,
+     "rs2": 2,
+     "imm": null,
+     "target_label": null,
+     "target_pc": null,
+     "text": "add x3, x3, x2",
+     "source_text": "add  x3, x3, x2",
+     "line": 4
+    },
+    {
+     "id": 3,
+     "pc": 12,
+     "opcode": "addi",
+     "format": "I",
+     "rd": 1,
+     "rs1": 1,
+     "rs2": null,
+     "imm": -1,
+     "target_label": null,
+     "target_pc": null,
+     "text": "addi x1, x1, -1",
+     "source_text": "addi x1, x1, -1",
+     "line": 5
+    },
+    {
+     "id": 4,
+     "pc": 16,
+     "opcode": "bne",
+     "format": "B",
+     "rd": null,
+     "rs1": 1,
+     "rs2": 0,
+     "imm": -8,
+     "target_label": "loop",
+     "target_pc": 8,
+     "text": "bne x1, x0, loop",
+     "source_text": "bne  x1, x0, loop",
+     "line": 6
+    },
+    {
+     "id": 5,
+     "pc": 20,
+     "opcode": "sw",
+     "format": "S",
+     "rd": null,
+     "rs1": 0,
+     "rs2": 3,
+     "imm": 4,
+     "target_label": null,
+     "target_pc": null,
+     "text": "sw x3, 4(x0)",
+     "source_text": "sw   x3, 4(x0)",
+     "line": 7
+    }
+   ],
+   "labels": {
+    "loop": 8
+   },
+   "end_pc": 24
+  },
+  "results": [
+   {
+    "label": "always_taken",
+    "config": {
+     "forwarding": true,
+     "predictor": "always_taken",
+     "predictor_initial_state": null,
+     "predictor_index_bits": null,
+     "branch_resolution_stage": "EX",
+     "max_cycles": 5000,
+     "data_memory_size": 4096,
+     "initial_registers": {},
+     "initial_memory": {
+      "0": 5
+     }
+    },
+    "status": "halted",
+    "total_cycles": 16,
+    "metrics": {
+     "total_cycles": 16,
+     "retired_instructions": 9,
+     "cpi": 1.7777777777777777,
+     "ipc": 0.5625,
+     "steady_state_cpi": 1.3333333333333333,
+     "data_hazard_stalls": 1,
+     "load_use_stalls": 1,
+     "wrong_path_stalls": 0,
+     "control_hazard_stalls": 2,
+     "branch_recovery_cycles": 2,
+     "bubble_count": 3,
+     "branch_count": 2,
+     "taken_branches": 1,
+     "correct_predictions": 1,
+     "incorrect_predictions": 1,
+     "prediction_accuracy": 0.5,
+     "redirects": 1,
+     "wrong_path_instructions_squashed": 2,
+     "forwards_ex_mem_to_ex": 2,
+     "forwards_mem_wb_to_ex": 1,
+     "forwards_ex_mem_to_id": 0,
+     "partial": false
+    },
+    "registers": [
+     0,
+     0,
+     5,
+     10,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "memory": [
+     {
+      "address": 0,
+      "value": 5
+     },
+     {
+      "address": 4,
+      "value": 10
+     }
+    ],
+    "reference_match": true
+   },
+   {
+    "label": "always_not_taken",
+    "config": {
+     "forwarding": true,
+     "predictor": "always_not_taken",
+     "predictor_initial_state": null,
+     "predictor_index_bits": null,
+     "branch_resolution_stage": "EX",
+     "max_cycles": 5000,
+     "data_memory_size": 4096,
+     "initial_registers": {},
+     "initial_memory": {
+      "0": 5
+     }
+    },
+    "status": "halted",
+    "total_cycles": 16,
+    "metrics": {
+     "total_cycles": 16,
+     "retired_instructions": 9,
+     "cpi": 1.7777777777777777,
+     "ipc": 0.5625,
+     "steady_state_cpi": 1.3333333333333333,
+     "data_hazard_stalls": 1,
+     "load_use_stalls": 1,
+     "wrong_path_stalls": 0,
+     "control_hazard_stalls": 2,
+     "branch_recovery_cycles": 2,
+     "bubble_count": 3,
+     "branch_count": 2,
+     "taken_branches": 1,
+     "correct_predictions": 1,
+     "incorrect_predictions": 1,
+     "prediction_accuracy": 0.5,
+     "redirects": 1,
+     "wrong_path_instructions_squashed": 1,
+     "forwards_ex_mem_to_ex": 2,
+     "forwards_mem_wb_to_ex": 1,
+     "forwards_ex_mem_to_id": 0,
+     "partial": false
+    },
+    "registers": [
+     0,
+     0,
+     5,
+     10,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "memory": [
+     {
+      "address": 0,
+      "value": 5
+     },
+     {
+      "address": 4,
+      "value": 10
+     }
+    ],
+    "reference_match": true
+   },
+   {
+    "label": "one_bit",
+    "config": {
+     "forwarding": true,
+     "predictor": "one_bit",
+     "predictor_initial_state": null,
+     "predictor_index_bits": null,
+     "branch_resolution_stage": "EX",
+     "max_cycles": 5000,
+     "data_memory_size": 4096,
+     "initial_registers": {},
+     "initial_memory": {
+      "0": 5
+     }
+    },
+    "status": "halted",
+    "total_cycles": 18,
+    "metrics": {
+     "total_cycles": 18,
+     "retired_instructions": 9,
+     "cpi": 2.0,
+     "ipc": 0.5,
+     "steady_state_cpi": 1.5555555555555556,
+     "data_hazard_stalls": 1,
+     "load_use_stalls": 1,
+     "wrong_path_stalls": 0,
+     "control_hazard_stalls": 4,
+     "branch_recovery_cycles": 4,
+     "bubble_count": 5,
+     "branch_count": 2,
+     "taken_branches": 1,
+     "correct_predictions": 0,
+     "incorrect_predictions": 2,
+     "prediction_accuracy": 0.0,
+     "redirects": 2,
+     "wrong_path_instructions_squashed": 3,
+     "forwards_ex_mem_to_ex": 2,
+     "forwards_mem_wb_to_ex": 1,
+     "forwards_ex_mem_to_id": 0,
+     "partial": false
+    },
+    "registers": [
+     0,
+     0,
+     5,
+     10,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "memory": [
+     {
+      "address": 0,
+      "value": 5
+     },
+     {
+      "address": 4,
+      "value": 10
+     }
+    ],
+    "reference_match": true
+   },
+   {
+    "label": "two_bit",
+    "config": {
+     "forwarding": true,
+     "predictor": "two_bit",
+     "predictor_initial_state": null,
+     "predictor_index_bits": null,
+     "branch_resolution_stage": "EX",
+     "max_cycles": 5000,
+     "data_memory_size": 4096,
+     "initial_registers": {},
+     "initial_memory": {
+      "0": 5
+     }
+    },
+    "status": "halted",
+    "total_cycles": 18,
+    "metrics": {
+     "total_cycles": 18,
+     "retired_instructions": 9,
+     "cpi": 2.0,
+     "ipc": 0.5,
+     "steady_state_cpi": 1.5555555555555556,
+     "data_hazard_stalls": 1,
+     "load_use_stalls": 1,
+     "wrong_path_stalls": 0,
+     "control_hazard_stalls": 4,
+     "branch_recovery_cycles": 4,
+     "bubble_count": 5,
+     "branch_count": 2,
+     "taken_branches": 1,
+     "correct_predictions": 0,
+     "incorrect_predictions": 2,
+     "prediction_accuracy": 0.0,
+     "redirects": 2,
+     "wrong_path_instructions_squashed": 3,
+     "forwards_ex_mem_to_ex": 2,
+     "forwards_mem_wb_to_ex": 1,
+     "forwards_ex_mem_to_id": 0,
+     "partial": false
+    },
+    "registers": [
+     0,
+     0,
+     5,
+     10,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "memory": [
+     {
+      "address": 0,
+      "value": 5
+     },
+     {
+      "address": 4,
+      "value": 10
+     }
+    ],
+    "reference_match": true
+   }
+  ]
+ }
+}
