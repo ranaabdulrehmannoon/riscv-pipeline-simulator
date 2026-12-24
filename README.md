@@ -40,7 +40,7 @@ against an independent sequential interpreter.
 
 | Screen | What it does |
 |---|---|
-| **Dashboard** | Ready example programs, the current settings and the results of the current run. |
+| **Dashboard** | Links to every screen, the five pipeline stages, the current program with its settings, and the results of the current run. |
 | **Assembly Editor** | Write a program or load an example. Mistakes are shown while you type. Choose forwarding on or off, the branch predictor, and the start values of registers and memory. |
 | **Pipeline Simulator** | The pipelined datapath, with the instruction of each stage written on top. Lines in use are dark, forwarding is teal, a stall is brown and a flush is red. It also has:<br>• the *Next* button (one clock cycle) and the *Play* button (moves by itself, slowly);<br>• step instruction, run to end, rewind and reset;<br>• *What is happening in cycle N?*, short answers in easy words;<br>• the pipeline diagram (CC1, CC2, …) with stalls and ghost instructions;<br>• the registers, memory, pipeline registers and the saved predictor states. |
 | **Branch Prediction Lab** | Look at every branch one by one: the prediction, what really happened, what was flushed, and how the state of the 1-bit or 2-bit predictor changed. |
@@ -114,7 +114,7 @@ Production build of the frontend: `npm run build` (output in `frontend/dist`). U
 
 A ten-minute tour with the built-in examples:
 
-1. **Load-use stall** (Dashboard → example → *Run*). Press *Next*:
+1. **Load-use stall** (Assembly Editor → *Load example* → *Run*). Press *Next*:
    * In cycle 3 the `and` waits in ID for x2. The hazard detection unit stops PC and IF/ID.
    * In cycle 4 there is a nop in EX.
    * In cycle 5 the value is forwarded from WB to EX.

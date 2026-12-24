@@ -2,8 +2,9 @@
 import { expect, test, type Page } from '@playwright/test';
 
 async function loadExample(page: Page, title: string) {
-  await page.goto('/');
-  await page.getByRole('button', { name: new RegExp(title) }).click();
+  await page.goto('/editor');
+  await page.getByRole('button', { name: /Load example/ }).click();
+  await page.getByRole('menuitem', { name: new RegExp(title) }).click();
   await expect(page.getByText(`Example: ${title}`)).toBeVisible();
   await expect(page.getByText(/No errors ·/)).toBeVisible();
 }

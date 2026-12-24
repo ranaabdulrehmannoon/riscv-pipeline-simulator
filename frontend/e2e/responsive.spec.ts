@@ -30,7 +30,9 @@ for (const viewport of VIEWPORTS) {
     await page.goto('/');
     await expectNoPageOverflow(page, 'dashboard');
 
-    await page.getByRole('button', { name: /Nested loops/ }).click();
+    await page.goto('/editor');
+    await page.getByRole('button', { name: /Load example/ }).click();
+    await page.getByRole('menuitem', { name: /Nested loops/ }).click();
     await expect(page.getByText(/No errors ·/)).toBeVisible();
     await expectNoPageOverflow(page, 'editor');
 

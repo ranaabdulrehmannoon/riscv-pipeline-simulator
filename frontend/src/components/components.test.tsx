@@ -88,6 +88,15 @@ describe('StageDiagram', () => {
     expect(screen.getByText('prediction wrong')).toBeInTheDocument();
   });
 
+  it('animates the lines in use, and replays the animation in the next cycle', () => {
+    const { container, rerender } = render(<StageDiagram snapshot={at(3)} />);
+    const before = container.querySelector('.signal-line');
+    expect(before).not.toBeNull();
+
+    rerender(<StageDiagram snapshot={at(4)} />);
+    expect(container.querySelector('.signal-line')).not.toBe(before);
+  });
+
   it('has no forwarding arrows when nothing is forwarded', () => {
     render(<StageDiagram snapshot={at(1)} />);
 

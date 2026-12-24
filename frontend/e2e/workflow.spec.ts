@@ -149,8 +149,9 @@ test('write, validate, configure, run, inspect, rewind, compare and analyse', as
 });
 
 test('branch laboratory shows the 2-bit state machine for each branch', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: /Nested loops/ }).click();
+  await page.goto('/editor');
+  await page.getByRole('button', { name: /Load example/ }).click();
+  await page.getByRole('menuitem', { name: /Nested loops/ }).click();
   await expect(page.getByText(/No errors ·/)).toBeVisible();
   await page
     .getByRole('navigation', { name: 'Main' })
@@ -175,8 +176,9 @@ test('branch laboratory shows the 2-bit state machine for each branch', async ({
 });
 
 test('a new simulation with a different configuration starts clean', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: /Counting loop/ }).click();
+  await page.goto('/editor');
+  await page.getByRole('button', { name: /Load example/ }).click();
+  await page.getByRole('menuitem', { name: /Counting loop/ }).click();
   const firstId = await runAndGetId(page);
   await page.getByRole('button', { name: 'Run to end' }).click();
   await expect(page.getByText('Final registers and memory are correct')).toBeVisible();

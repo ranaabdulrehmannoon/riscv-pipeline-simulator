@@ -6,7 +6,7 @@
  * the instruction in that stage uses it, teal when a value is forwarded,
  * brown for a stall and red for a flush. Nothing is computed here.
  */
-import { memo, type ReactNode } from 'react';
+import { createContext, memo, useContext, type ReactNode } from 'react';
 
 import type { EventOf, Snapshot, StageName, StageView } from '@/api/schemas';
 import { hexAddress, toSigned32 } from '@/lib/format';
@@ -56,16 +56,38 @@ const LINE_COLOR: Record<LineTone, string> = {
   control: 'var(--color-accent-blue)',
 };
 
-function Line({ d, tone, arrow = true }: { d: string; tone: LineTone; arrow?: boolean }) {
-  return (
+/** The cycle on screen: a new cycle replays the signal animation of every line in use. */
+const CycleContext = createContext(0);
+
+function Line({ d, tone }: { d: string; tone: LineTone }) {
+  const cycle = useContext(CycleContext);
+  const thick = tone === 'forward' || tone === 'stall';
+  const active = tone !== 'idle';
+  const line = (
     <path
       d={d}
+      pathLength={active ? 1 : undefined}
+      className={active ? 'signal-line' : undefined}
       fill="none"
       stroke={LINE_COLOR[tone]}
-      strokeWidth={tone === 'forward' || tone === 'stall' ? 6 : tone === 'idle' ? 1.25 : 3}
+      strokeWidth={thick ? 6 : active ? 3 : 1.25}
       strokeLinejoin="round"
-      markerEnd={arrow ? `url(#arrow-${tone})` : undefined}
+      markerEnd={`url(#arrow-${tone})`}
     />
+  );
+  if (!active) return line;
+  return (
+    <g key={cycle}>
+      {/* The wire itself stays visible while the signal travels along it. */}
+      <path d={d} fill="none" stroke={LINE_COLOR.idle} strokeWidth={1.25} />
+      {line}
+      <path
+        d={thick ? 'M-10,-9 L8,0 L-10,9 z' : 'M-7,-7 L7,0 L-7,7 z'}
+        className="signal-head"
+        style={{ offsetPath: `path("${d}")` }}
+        fill={LINE_COLOR[tone]}
+      />
+    </g>
   );
 }
 
@@ -300,7 +322,7 @@ export const StageDiagram = memo(function StageDiagram({
     .join('; ');
 
   return (
-    <div>
+    <CycleContext value={snapshot.cycle}>
       <div className="scrollbar-thin overflow-x-auto">
         <svg
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
@@ -578,6 +600,6 @@ export const StageDiagram = memo(function StageDiagram({
           flush
         </li>
       </ul>
-    </div>
+    </CycleContext>
   );
 });

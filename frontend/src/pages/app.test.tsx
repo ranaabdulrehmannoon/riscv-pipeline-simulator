@@ -46,14 +46,25 @@ describe('navigation', () => {
     expect(screen.getByText('Page not found')).toBeInTheDocument();
   });
 
-  it('dashboard example cards load the program into the editor', async () => {
+  it('the editor menu loads an example program', async () => {
     installFakeBackend();
-    const { user } = renderApp('/');
+    const { user } = renderApp('/editor');
 
-    await user.click(screen.getByRole('button', { name: /Counting loop/ }));
+    await user.click(await screen.findByRole('button', { name: /Load example/ }));
+    await user.click(await screen.findByRole('menuitem', { name: /Counting loop/ }));
 
     expect(await screen.findByText('Example: Counting loop')).toBeInTheDocument();
     expect(screen.getByTestId('assembly-editor')).toHaveTextContent('Sum 1..10 into x2');
+  });
+
+  it('dashboard runs the current program and opens the simulator', async () => {
+    installFakeBackend();
+    const { user } = renderApp('/');
+
+    expect(screen.queryByText('Example programs')).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Run this program' }));
+
+    expect(await screen.findByRole('img', { name: /Pipeline at cycle/ })).toBeInTheDocument();
   });
 
   it('dashboard shows no metrics until a simulation exists', () => {
