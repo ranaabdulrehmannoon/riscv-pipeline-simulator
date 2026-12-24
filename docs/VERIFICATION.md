@@ -93,7 +93,7 @@ Counting conventions are in SIMULATION_RULES §9 and the README. The loop progra
 | Always Not Taken, EX, no forwarding | 2 stalls per distance-1 dependency: 2 + 3 × 2 | 23 | 8 | 4 | 1/3 |
 
 The tests also check:
-* the data-stall table (README: *Hazards and forwarding*) for every listed case;
+* the data-stall table (README: *How the pipeline behaves*) for every listed case;
 * the hazard-free program: instruction *k* is fetched in cycle *k + 1* and retires in cycle
   *k + 5*, and five instructions are in flight in cycle 5;
 * that the misprediction penalty, measured as the cycle difference between a correctly predicted
