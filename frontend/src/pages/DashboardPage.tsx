@@ -125,7 +125,7 @@ export function DashboardPage() {
         <QuickLink
           to="/branch-lab"
           icon={<GitBranch aria-hidden />}
-          title="Branch Prediction Lab"
+          title="Branch Prediction"
           color="var(--color-accent-violet)"
         >
           See every branch: the prediction, the real result and the predictor state.

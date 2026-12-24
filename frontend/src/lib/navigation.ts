@@ -22,7 +22,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { to: '/simulator', label: 'Pipeline Simulator', icon: Cpu, color: 'text-stage-mem' },
   {
     to: '/branch-lab',
-    label: 'Branch Prediction Lab',
+    label: 'Branch Prediction',
     icon: GitBranch,
     color: 'text-accent-violet',
   },

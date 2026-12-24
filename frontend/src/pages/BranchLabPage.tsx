@@ -279,7 +279,7 @@ export function BranchLabPage() {
   return (
     <>
       <PageHeader
-        title="Branch Prediction Lab"
+        title="Branch Prediction"
         description="Choose a predictor, run your program, and look at every branch one by one: what was predicted, what really happened, and how the predictor learned."
       />
       <Panel className="mb-4 flex flex-wrap items-end gap-4 p-4">

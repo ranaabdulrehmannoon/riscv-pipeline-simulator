@@ -159,7 +159,7 @@ test('branch laboratory shows the 2-bit state machine for each branch', async ({
   await expect(page.getByText(/No errors ·/)).toBeVisible();
   await page
     .getByRole('navigation', { name: 'Main' })
-    .getByRole('link', { name: 'Branch Prediction Lab' })
+    .getByRole('link', { name: 'Branch Prediction' })
     .click();
   await selectOption(page, 'Predictor', '2-bit predictor');
   await page.getByRole('button', { name: 'Show branches' }).click();

@@ -47,7 +47,7 @@ for (const viewport of VIEWPORTS) {
     await expect(page.getByTestId('cycle-equation')).toBeVisible();
     await expectNoPageOverflow(page, 'analytics');
 
-    await visit(page, 'Branch Prediction Lab', 'Branch Prediction Lab');
+    await visit(page, 'Branch Prediction', 'Branch Prediction');
     await page.getByRole('button', { name: 'Show branches' }).click();
     await expect(page.getByTestId('branch-detail')).toBeVisible();
     await expectNoPageOverflow(page, 'branch lab');

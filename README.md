@@ -43,7 +43,7 @@ against an independent sequential interpreter.
 | **Dashboard** | Links to every screen, the five pipeline stages, the current program with its settings, and the results of the current run. |
 | **Assembly Editor** | Write a program or load an example. Mistakes are shown while you type. Choose forwarding on or off, the branch predictor, and the start values of registers and memory. |
 | **Pipeline Simulator** | The pipelined datapath, with the instruction of each stage written on top. Lines in use are dark, forwarding is teal, a stall is brown and a flush is red. The signals fill the lines like progress bars, in the order the hardware works; *Replay* shows them again. It also has:<br>• the *Next* button (one clock cycle) and the *Play* button (moves by itself, slowly);<br>• step instruction, run to end, rewind and reset;<br>• the *Explanation* button: *What is happening in cycle N?*, short answers in easy words;<br>• the pipeline diagram (CC1, CC2, …) with stalls and ghost instructions;<br>• the registers, memory, pipeline registers and the saved predictor states. |
-| **Branch Prediction Lab** | Look at every branch one by one: the prediction, what really happened, what was flushed, and how the state of the 1-bit or 2-bit predictor changed. |
+| **Branch Prediction** | Look at every branch one by one: the prediction, what really happened, what was flushed, and how the state of the 1-bit or 2-bit predictor changed. |
 | **Performance Analytics** | Clock cycles, CPI, stall cycles, flush cycles and accuracy, each with its meaning, and where the clock cycles went. |
 | **Performance Comparison** | Runs the same program with one setting changed: forwarding on/off, Always Taken vs Always Not Taken, 1-bit vs 2-bit, or all four predictors. Shows a table, charts and the reasons for the difference. |
 
@@ -128,7 +128,7 @@ A ten-minute tour with the built-in examples:
    stall cycles forwarding saves.
 5. **Wrong prediction**. In cycle 4 the branch is checked in EX, and the two ghost instructions
    in IF and ID are flushed.
-6. **Nested loops** in the *Branch Prediction Lab*. Use the arrows to see the 2-bit predictor
+6. **Nested loops** in the *Branch Prediction*. Use the arrows to see the 2-bit predictor
    move between its four states.
 7. **Rewind**. Click any cycle in the pipeline diagram, then *Rewind to N*, and go on from there.
 

@@ -25,7 +25,7 @@ describe('navigation', () => {
     for (const [link, heading] of [
       ['Assembly Editor', 'Assembly Editor'],
       ['Pipeline Simulator', 'Pipeline Simulator'],
-      ['Branch Prediction Lab', 'Branch Prediction Lab'],
+      ['Branch Prediction', 'Branch Prediction'],
       ['Performance Analytics', 'Performance Analytics'],
       ['Performance Comparison', 'Performance Comparison'],
       ['Dashboard', /RISC-V Pipeline Hazard/],
@@ -100,7 +100,7 @@ describe('navigation', () => {
     for (const name of [
       'Assembly Editor',
       'Pipeline Simulator',
-      'Branch Prediction Lab',
+      'Branch Prediction',
       'Performance Analytics',
       'Performance Comparison',
     ]) {

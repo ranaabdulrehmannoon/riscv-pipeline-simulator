@@ -24,7 +24,7 @@ test('sidebar navigation reaches every screen', async ({ page }) => {
   for (const name of [
     'Assembly Editor',
     'Pipeline Simulator',
-    'Branch Prediction Lab',
+    'Branch Prediction',
     'Performance Comparison',
   ]) {
     await nav.getByRole('link', { name }).click();

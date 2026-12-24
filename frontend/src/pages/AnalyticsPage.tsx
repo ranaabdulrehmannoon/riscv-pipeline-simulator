@@ -96,7 +96,7 @@ export function AnalyticsPage() {
             </Button>
             <Button asChild>
               <Link to="/branch-lab">
-                <GitBranch aria-hidden /> Branch lab
+                <GitBranch aria-hidden /> Branch Prediction
               </Link>
             </Button>
           </>

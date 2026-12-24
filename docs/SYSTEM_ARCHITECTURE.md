@@ -351,7 +351,7 @@ Status: **implemented in Phase 5**, integrated and extended with analytics in Ph
 
 Implemented: **Dashboard**, **Assembly Editor**, **Pipeline Simulator** (controls, datapath,
 "What is happening in cycle N?", pipeline diagram, results, and the inspector), **Branch
-Prediction Lab** (a stepper over every checked branch, with an SVG state machine for the 1-bit and
+Prediction** screen (a stepper over every checked branch, with an SVG state machine for the 1-bit and
 2-bit predictors), **Performance Analytics** (the main metrics with their meaning, and a cycle
 breakdown bar) and **Performance Comparison** (presets A forwarding on/off, B Always Taken vs
 Always Not Taken, C 1-bit vs 2-bit, D all four predictors; a table, bar charts, and the reasons
