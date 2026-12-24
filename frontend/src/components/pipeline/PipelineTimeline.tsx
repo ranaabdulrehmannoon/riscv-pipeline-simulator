@@ -12,11 +12,11 @@ import { TIMELINE_WINDOW, cycleWindow } from '@/lib/timeline';
 import { cn } from '@/lib/utils';
 
 const STAGE_CLASS: Record<StageName, string> = {
-  IF: 'bg-stage-if text-white',
-  ID: 'bg-stage-id text-white',
-  EX: 'bg-stage-ex text-white',
-  MEM: 'bg-stage-mem text-white',
-  WB: 'bg-stage-wb text-white',
+  IF: 'bg-stage-if text-on-accent',
+  ID: 'bg-stage-id text-on-accent',
+  EX: 'bg-stage-ex text-on-accent',
+  MEM: 'bg-stage-mem text-on-accent',
+  WB: 'bg-stage-wb text-on-accent',
 };
 
 function Cell({ entry, cycle }: { entry: TimelineEntry; cycle: number }) {
@@ -30,7 +30,7 @@ function Cell({ entry, cycle }: { entry: TimelineEntry; cycle: number }) {
         className={cn(
           'flex h-6 items-center justify-center rounded font-mono text-xs font-semibold',
           STAGE_CLASS[visit.stage],
-          stalled && 'bg-warning text-white',
+          stalled && 'bg-warning text-on-accent',
           squashed && 'text-danger bg-danger/10 ring-danger ring-1 ring-inset line-through',
         )}
         title={`${entry.text} — ${visit.stage}${stalled ? ' (stalled)' : ''}${squashed ? ' (flushed)' : ''} in cycle ${cycle}`}

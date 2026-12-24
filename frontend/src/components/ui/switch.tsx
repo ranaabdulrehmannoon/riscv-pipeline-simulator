@@ -24,7 +24,7 @@ export function Switch({
         'data-[state=checked]:border-primary data-[state=checked]:bg-primary disabled:opacity-50',
       )}
     >
-      <SwitchPrimitive.Thumb className="bg-muted data-[state=checked]:bg-white block size-3.5 translate-x-0.5 rounded-full transition-transform data-[state=checked]:translate-x-[18px]" />
+      <SwitchPrimitive.Thumb className="bg-muted data-[state=checked]:bg-on-accent block size-3.5 translate-x-0.5 rounded-full transition-transform data-[state=checked]:translate-x-[18px]" />
     </SwitchPrimitive.Root>
   );
 }

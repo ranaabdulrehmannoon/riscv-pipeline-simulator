@@ -94,6 +94,22 @@ test('simulator: step, step instruction, run to end, rewind, history and reset',
   await expect(cycleLabel(page)).toHaveText('cycle 0 / 0');
 });
 
+test('datapath: signals can be held, moved and shown again', async ({ page }) => {
+  await runExample(page, 'Load-use hazard');
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(page.getByRole('img', { name: /Pipeline at cycle 1/ })).toBeVisible();
+
+  const progress = page.getByRole('slider', { name: 'Signal progress in this cycle' });
+  await progress.fill('40'); // moving the slider holds the signals there
+  await expect(page.getByRole('button', { name: 'Continue signals' })).toBeVisible();
+  await expect(progress).toHaveValue('40');
+
+  await page.getByRole('button', { name: 'Continue signals' }).click();
+  await expect(progress).toHaveValue('100');
+  await page.getByRole('button', { name: 'Show signals again' }).click();
+  await expect(page.getByRole('button', { name: 'Hold signals' })).toBeVisible();
+});
+
 test('simulator: play requests cycles until paused', async ({ page }) => {
   await runExample(page, 'Counting loop');
 

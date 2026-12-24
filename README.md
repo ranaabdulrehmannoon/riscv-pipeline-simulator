@@ -42,10 +42,13 @@ against an independent sequential interpreter.
 |---|---|
 | **Dashboard** | Links to every screen, the five pipeline stages, the current program with its settings, and the results of the current run. |
 | **Assembly Editor** | Write a program or load an example. Mistakes are shown while you type. Choose forwarding on or off, the branch predictor, and the start values of registers and memory. |
-| **Pipeline Simulator** | The pipelined datapath, with the instruction of each stage written on top. Lines in use are dark, forwarding is teal, a stall is brown and a flush is red. It also has:<br>• the *Next* button (one clock cycle) and the *Play* button (moves by itself, slowly);<br>• step instruction, run to end, rewind and reset;<br>• *What is happening in cycle N?*, short answers in easy words;<br>• the pipeline diagram (CC1, CC2, …) with stalls and ghost instructions;<br>• the registers, memory, pipeline registers and the saved predictor states. |
+| **Pipeline Simulator** | The pipelined datapath, with the instruction of each stage written on top. Lines in use are dark, forwarding is teal, a stall is brown and a flush is red. The signals fill the lines like progress bars, in the order the hardware works; the *Signal progress* bar holds them, moves them back and forth or shows them again. It also has:<br>• the *Next* button (one clock cycle) and the *Play* button (moves by itself, slowly);<br>• step instruction, run to end, rewind and reset;<br>• *What is happening in cycle N?*, short answers in easy words;<br>• the pipeline diagram (CC1, CC2, …) with stalls and ghost instructions;<br>• the registers, memory, pipeline registers and the saved predictor states. |
 | **Branch Prediction Lab** | Look at every branch one by one: the prediction, what really happened, what was flushed, and how the state of the 1-bit or 2-bit predictor changed. |
 | **Performance Analytics** | Clock cycles, CPI, stall cycles, flush cycles and accuracy, each with its meaning, and where the clock cycles went. |
 | **Performance Comparison** | Runs the same program with one setting changed: forwarding on/off, Always Taken vs Always Not Taken, 1-bit vs 2-bit, or all four predictors. Shows a table, charts and the reasons for the difference. |
+
+Every screen has a button at the top right that switches between light and dark mode. The choice is
+saved in the browser.
 
 The screens show only the main ideas of a pipelined processor. The engine and the REST
 API can do more (for example, branches checked in ID or MEM, or a chosen start state for the

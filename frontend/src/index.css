@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /*
- * Design tokens: light, high-contrast palette on warm neutrals.
+ * Design tokens: light, high-contrast palette on warm neutrals (dark palette below).
  * Every text colour has a contrast of at least 4.5:1 on the surfaces and tints it is used on.
  * Primary: teal. Semantics: violet = branch prediction, green = correct,
  * red = misprediction/flush, amber = stalls and hazards. Each pipeline stage
@@ -44,11 +44,55 @@
   --color-chart-fill: #a8a29e;
   --color-chart-data: #d97706;
   --color-chart-control: #7c3aed;
+
+  /* Text on a solid primary, stage or warning colour. */
+  --color-on-accent: #ffffff;
+  /* Pipeline registers in the datapath. */
+  --color-latch: #d6e4f7;
+}
+
+/* Dark palette: the same tokens, so every component follows without its own dark styles. */
+:root[data-theme='dark'] {
+  --color-background: #0f1419;
+  --color-surface: #171d24;
+  --color-surface-raised: #212932;
+  --color-surface-sunken: #0b0f14;
+  --color-border: #2f3943;
+  --color-border-strong: #5b6876;
+  --color-foreground: #eef2f6;
+  --color-muted: #c3ccd6;
+  --color-subtle: #9aa7b4;
+
+  --color-primary: #2dd4bf;
+  --color-accent-blue: #7db0ff;
+  --color-accent-violet: #c4a5ff;
+
+  --color-success: #5fd38a;
+  --color-warning: #fbb24c;
+  --color-danger: #ff8a8a;
+
+  --color-stage-if: #4cc2ff;
+  --color-stage-id: #34d3bf;
+  --color-stage-ex: #ff86b8;
+  --color-stage-mem: #a5a8ff;
+  --color-stage-wb: #b5dc5a;
+
+  --color-chart-main: #2dd4bf;
+  --color-chart-fill: #7c8794;
+  --color-chart-data: #fbbf24;
+  --color-chart-control: #b794ff;
+
+  --color-on-accent: #0f1419;
+  --color-latch: #22364f;
 }
 
 @layer base {
   html {
     color-scheme: light;
+  }
+
+  html[data-theme='dark'] {
+    color-scheme: dark;
   }
 
   body {
@@ -84,12 +128,12 @@
 }
 
 /*
- * Datapath signals: each line in use is drawn from its source to its target, led by an
- * arrowhead. Plays once per clock cycle and then stops, so an idle diagram costs nothing.
- * Keep it shorter than the fastest playback speed (700ms).
+ * Datapath signals: each line in use fills from its source to its target like a progress
+ * bar, led by an arrowhead. StageDiagram sets when each line starts and how long it takes.
+ * Plays once per clock cycle and then stops, so an idle diagram costs nothing.
  */
 @utility signal-line {
-  animation: signal-line 600ms ease-in-out;
+  animation: signal-line linear both;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
@@ -98,7 +142,7 @@
 
 @utility signal-head {
   opacity: 0;
-  animation: signal-head 600ms ease-in-out;
+  animation: signal-head linear both;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
@@ -107,25 +151,32 @@
 
 /* The path has pathLength="1", so one dash covers the whole line. */
 @keyframes signal-line {
-  from {
+  0% {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     marker-end: none;
   }
-  to {
+  99% {
+    marker-end: none;
+  }
+  100% {
     stroke-dasharray: 1;
     stroke-dashoffset: 0;
-    marker-end: none;
   }
 }
 
+/* Hidden while it waits at the source and after it has arrived. */
 @keyframes signal-head {
-  from {
-    opacity: 1;
+  0% {
+    opacity: 0;
     offset-distance: 0%;
   }
-  to {
+  0.1%,
+  99.9% {
     opacity: 1;
+  }
+  100% {
+    opacity: 0;
     offset-distance: 100%;
   }
 }

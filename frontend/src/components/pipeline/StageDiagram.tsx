@@ -6,10 +6,20 @@
  * the instruction in that stage uses it, teal when a value is forwarded,
  * brown for a stall and red for a flush. Nothing is computed here.
  */
-import { createContext, memo, useContext, type ReactNode } from 'react';
+import {
+  createContext,
+  memo,
+  useContext,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
 
 import type { EventOf, Snapshot, StageName, StageView } from '@/api/schemas';
 import { hexAddress, toSigned32 } from '@/lib/format';
+
+import { SignalProgress } from './SignalProgress';
 
 const WIDTH = 1180;
 const HEIGHT = 492;
@@ -47,6 +57,9 @@ const LATCH_W = 18;
 const LATCH_TOP = 158;
 const LATCH_BOTTOM = 408;
 
+/** Slow enough to follow every signal by eye. */
+const SIGNAL_MS = 3000;
+
 type LineTone = 'idle' | 'used' | 'forward' | 'stall' | 'control';
 const LINE_COLOR: Record<LineTone, string> = {
   idle: 'var(--color-border-strong)',
@@ -56,35 +69,54 @@ const LINE_COLOR: Record<LineTone, string> = {
   control: 'var(--color-accent-blue)',
 };
 
-/** The cycle on screen: a new cycle replays the signal animation of every line in use. */
-const CycleContext = createContext(0);
+/** The cycle on screen and its pace: a new cycle replays the animation of every line in use. */
+const PaceContext = createContext({ cycle: 0, ms: SIGNAL_MS });
 
-function Line({ d, tone }: { d: string; tone: LineTone }) {
-  const cycle = useContext(CycleContext);
+/** The part of the cycle in which a signal travels: 0 is the start, 1 is the end. */
+type Span = readonly [start: number, end: number];
+
+function Line({ d, tone, span = [0, 1] }: { d: string; tone: LineTone; span?: Span }) {
+  const { cycle, ms } = useContext(PaceContext);
+  if (tone === 'idle') {
+    return (
+      <path
+        d={d}
+        fill="none"
+        stroke={LINE_COLOR.idle}
+        strokeWidth={1.25}
+        strokeLinejoin="round"
+        markerEnd="url(#arrow-idle)"
+      />
+    );
+  }
   const thick = tone === 'forward' || tone === 'stall';
-  const active = tone !== 'idle';
-  const line = (
-    <path
-      d={d}
-      pathLength={active ? 1 : undefined}
-      className={active ? 'signal-line' : undefined}
-      fill="none"
-      stroke={LINE_COLOR[tone]}
-      strokeWidth={thick ? 6 : active ? 3 : 1.25}
-      strokeLinejoin="round"
-      markerEnd={`url(#arrow-${tone})`}
-    />
-  );
-  if (!active) return line;
+  const [start, end] = span;
+  const timing: CSSProperties = {
+    animationDelay: `${(start * ms).toFixed(0)}ms`,
+    animationDuration: `${((end - start) * ms).toFixed(0)}ms`,
+  };
+  const stroke = {
+    d,
+    fill: 'none',
+    stroke: LINE_COLOR[tone],
+    strokeWidth: thick ? 6 : 3,
+    strokeLinejoin: 'round',
+  } as const;
   return (
     <g key={cycle}>
-      {/* The wire itself stays visible while the signal travels along it. */}
-      <path d={d} fill="none" stroke={LINE_COLOR.idle} strokeWidth={1.25} />
-      {line}
+      {/* The empty track, which fills as the signal travels along it. */}
+      <path {...stroke} strokeOpacity={0.22} />
+      <path
+        {...stroke}
+        pathLength={1}
+        className="signal-line"
+        style={timing}
+        markerEnd={`url(#arrow-${tone})`}
+      />
       <path
         d={thick ? 'M-10,-9 L8,0 L-10,9 z' : 'M-7,-7 L7,0 L-7,7 z'}
         className="signal-head"
-        style={{ offsetPath: `path("${d}")` }}
+        style={{ ...timing, offsetPath: `path("${d}")` }}
         fill={LINE_COLOR[tone]}
       />
     </g>
@@ -126,7 +158,9 @@ function Label({
 /** Fill and outline of a hardware part: coloured when an instruction is using it. */
 function partStyle(stage: StageName, active: boolean) {
   return {
-    fill: active ? `color-mix(in srgb, ${STAGE_COLOR[stage]} 14%, white)` : 'white',
+    fill: active
+      ? `color-mix(in srgb, ${STAGE_COLOR[stage]} 14%, var(--color-surface))`
+      : 'var(--color-surface)',
     stroke: active ? STAGE_COLOR[stage] : 'var(--color-border-strong)',
     strokeWidth: active ? 2 : 1.5,
   };
@@ -219,7 +253,11 @@ function StageCard({ view, snapshot }: { view: StageView; snapshot: Snapshot }) 
         width={right - left}
         height={58}
         rx={8}
-        fill={isInstruction || view.kind === 'bubble' ? 'white' : 'var(--color-background)'}
+        fill={
+          isInstruction || view.kind === 'bubble'
+            ? 'var(--color-surface)'
+            : 'var(--color-background)'
+        }
         stroke={outline}
         strokeWidth={isInstruction ? 2 : 1.5}
         strokeDasharray={isInstruction && !flushed ? undefined : '6 4'}
@@ -263,7 +301,12 @@ function ForwardLine({ events }: { events: Forward[] }) {
   return (
     <g data-testid="forward-arrow" data-path={first.path}>
       {targets.map((operand) => (
-        <Line key={operand} tone="forward" d={`${source} H ${x} V ${muxY[operand]} H 560`} />
+        <Line
+          key={operand}
+          tone="forward"
+          span={[0, 0.5]}
+          d={`${source} H ${x} V ${muxY[operand]} H 560`}
+        />
       ))}
       <Label
         x={fromMem ? 560 : 820}
@@ -289,11 +332,19 @@ const LEGEND = [
 export const StageDiagram = memo(function StageDiagram({
   snapshot,
   forwarding = true,
+  signalMs = SIGNAL_MS,
 }: {
   snapshot: Snapshot;
   /** With forwarding off there is no Forwarding unit to draw. */
   forwarding?: boolean;
+  /** How long the signals take to travel through a stage. */
+  signalMs?: number;
 }) {
+  const svg = useRef<SVGSVGElement>(null);
+  // Kept for the whole cycle: a new playback speed must not make running signals jump.
+  const [pace, setPace] = useState({ cycle: snapshot.cycle, ms: signalMs });
+  if (pace.cycle !== snapshot.cycle) setPace({ cycle: snapshot.cycle, ms: signalMs });
+
   const at = Object.fromEntries(snapshot.stages.map((v) => [v.stage, v])) as Record<
     StageName,
     StageView
@@ -322,9 +373,10 @@ export const StageDiagram = memo(function StageDiagram({
     .join('; ');
 
   return (
-    <CycleContext value={snapshot.cycle}>
+    <PaceContext value={pace}>
       <div className="scrollbar-thin overflow-x-auto">
         <svg
+          ref={svg}
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
           className="block w-full min-w-[920px]"
           role="img"
@@ -385,7 +437,7 @@ export const StageDiagram = memo(function StageDiagram({
                   y={LATCH_TOP}
                   width={LATCH_W}
                   height={LATCH_BOTTOM - LATCH_TOP}
-                  fill={held ? 'var(--color-warning)' : '#d6e4f7'}
+                  fill={held ? 'var(--color-warning)' : 'var(--color-latch)'}
                   fillOpacity={held ? 0.3 : 1}
                   stroke={held ? 'var(--color-warning)' : 'var(--color-accent-blue)'}
                   strokeWidth={1.5}
@@ -398,9 +450,9 @@ export const StageDiagram = memo(function StageDiagram({
           })}
 
           {/* IF: branch predictor -> PC -> instruction memory */}
-          <Line d="M 84 290 H 130" tone={tone(uses('IF'))} />
-          <Line d="M 232 290 H 262" tone={tone(uses('IF'))} />
-          <Line d="M 53 358 V 322" tone={prediction ? 'used' : 'idle'} />
+          <Line d="M 84 290 H 130" span={[0, 0.5]} tone={tone(uses('IF'))} />
+          <Line d="M 232 290 H 262" span={[0.5, 1]} tone={tone(uses('IF'))} />
+          <Line d="M 53 358 V 322" span={[0, 0.4]} tone={prediction ? 'used' : 'idle'} />
           <rect
             x={22}
             y={258}
@@ -430,7 +482,9 @@ export const StageDiagram = memo(function StageDiagram({
             height={48}
             rx={16}
             fill={
-              prediction ? 'color-mix(in srgb, var(--color-accent-violet) 12%, white)' : 'white'
+              prediction
+                ? 'color-mix(in srgb, var(--color-accent-violet) 12%, var(--color-surface))'
+                : 'var(--color-surface)'
             }
             stroke="var(--color-accent-violet)"
             strokeWidth={1.5}
@@ -445,17 +499,17 @@ export const StageDiagram = memo(function StageDiagram({
           ) : null}
 
           {/* ID: control and registers */}
-          <Line d="M 280 272 H 330" tone={tone(uses('ID'))} />
-          <Line d="M 302 272 V 192 H 348" tone={tone(uses('ID'))} />
-          <Line d="M 426 192 H 492" tone={uses('ID') ? 'control' : 'idle'} />
-          <Line d="M 446 262 H 492" tone={tone(uses('ID'))} />
-          <Line d="M 446 328 H 492" tone={tone(uses('ID'))} />
+          <Line d="M 280 272 H 330" span={[0, 0.4]} tone={tone(uses('ID'))} />
+          <Line d="M 302 272 V 192 H 348" span={[0.1, 0.5]} tone={tone(uses('ID'))} />
+          <Line d="M 426 192 H 492" span={[0.5, 1]} tone={uses('ID') ? 'control' : 'idle'} />
+          <Line d="M 446 262 H 492" span={[0.5, 1]} tone={tone(uses('ID'))} />
+          <Line d="M 446 328 H 492" span={[0.5, 1]} tone={tone(uses('ID'))} />
           <ellipse
             cx={387}
             cy={192}
             rx={38}
             ry={26}
-            fill="white"
+            fill="var(--color-surface)"
             stroke={uses('ID') ? 'var(--color-accent-blue)' : 'var(--color-border-strong)'}
             strokeWidth={1.75}
           />
@@ -469,16 +523,20 @@ export const StageDiagram = memo(function StageDiagram({
 
           {/* Hazard detection unit: stops PC and IF/ID, puts a nop into EX */}
           <g data-testid="hazard-unit" data-active={stall !== undefined}>
-            <Line d="M 306 120 H 53 V 256" tone={stall ? 'stall' : 'idle'} />
-            <Line d="M 306 132 H 271 V 158" tone={stall ? 'stall' : 'idle'} />
-            <Line d="M 466 120 H 501 V 158" tone={stall ? 'stall' : 'idle'} />
+            <Line d="M 306 120 H 53 V 256" span={[0, 0.8]} tone={stall ? 'stall' : 'idle'} />
+            <Line d="M 306 132 H 271 V 158" span={[0, 0.8]} tone={stall ? 'stall' : 'idle'} />
+            <Line d="M 466 120 H 501 V 158" span={[0, 0.8]} tone={stall ? 'stall' : 'idle'} />
             <rect
               x={306}
               y={100}
               width={160}
               height={40}
               rx={16}
-              fill={stall ? 'color-mix(in srgb, var(--color-warning) 14%, white)' : 'white'}
+              fill={
+                stall
+                  ? 'color-mix(in srgb, var(--color-warning) 14%, var(--color-surface))'
+                  : 'var(--color-surface)'
+              }
               stroke={stall ? 'var(--color-warning)' : 'var(--color-accent-blue)'}
               strokeWidth={stall ? 2.5 : 1.5}
             />
@@ -503,11 +561,11 @@ export const StageDiagram = memo(function StageDiagram({
           </g>
 
           {/* EX: two Muxes and the ALU */}
-          <Line d="M 510 262 H 560" tone={tone(uses('EX'))} />
-          <Line d="M 510 328 H 560" tone={tone(uses('EX'))} />
-          <Line d="M 586 262 H 634" tone={tone(uses('EX'))} />
-          <Line d="M 586 328 H 634" tone={tone(uses('EX'))} />
-          <Line d="M 704 290 H 766" tone={tone(uses('EX'))} />
+          <Line d="M 510 262 H 560" span={[0, 0.5]} tone={tone(uses('EX'))} />
+          <Line d="M 510 328 H 560" span={[0, 0.5]} tone={tone(uses('EX'))} />
+          <Line d="M 586 262 H 634" span={[0.5, 0.75]} tone={tone(uses('EX'))} />
+          <Line d="M 586 328 H 634" span={[0.5, 0.75]} tone={tone(uses('EX'))} />
+          <Line d="M 704 290 H 766" span={[0.75, 1]} tone={tone(uses('EX'))} />
           <Mux x={562} y={236} h={54} stage="EX" active={uses('EX')} />
           <Mux x={562} y={302} h={54} stage="EX" active={uses('EX')} />
           <path
@@ -520,7 +578,11 @@ export const StageDiagram = memo(function StageDiagram({
           </Label>
           {forwarding ? (
             <g data-testid="forwarding-unit" data-active={forwards.length > 0}>
-              <Line d="M 600 390 H 574 V 358" tone={forwards.length > 0 ? 'forward' : 'idle'} />
+              <Line
+                d="M 600 390 H 574 V 358"
+                span={[0, 0.5]}
+                tone={forwards.length > 0 ? 'forward' : 'idle'}
+              />
               <rect
                 x={600}
                 y={372}
@@ -529,8 +591,8 @@ export const StageDiagram = memo(function StageDiagram({
                 rx={16}
                 fill={
                   forwards.length > 0
-                    ? 'color-mix(in srgb, var(--color-primary) 14%, white)'
-                    : 'white'
+                    ? 'color-mix(in srgb, var(--color-primary) 14%, var(--color-surface))'
+                    : 'var(--color-surface)'
                 }
                 stroke="var(--color-primary)"
                 strokeWidth={forwards.length > 0 ? 2.5 : 1.5}
@@ -542,8 +604,12 @@ export const StageDiagram = memo(function StageDiagram({
           ) : null}
 
           {/* MEM: data memory, and the way around it */}
-          <Line d="M 784 290 H 826" tone={tone(isLoad || isStore)} />
-          <Line d="M 928 290 H 974" tone={tone(isLoad)} />
+          <Line
+            d="M 784 290 H 826"
+            span={isLoad ? [0, 0.5] : [0, 1]}
+            tone={tone(isLoad || isStore)}
+          />
+          <Line d="M 928 290 H 974" span={[0.5, 1]} tone={tone(isLoad)} />
           <Line d="M 802 290 V 380 H 974" tone={tone(skipsMemory)} />
           <rect
             x={828}
@@ -566,9 +632,17 @@ export const StageDiagram = memo(function StageDiagram({
           ) : null}
 
           {/* WB: choose the result and write it back to the registers */}
-          <Line d="M 992 274 H 1034" tone={tone(opcode('WB') === 'lw')} />
-          <Line d="M 992 306 H 1034" tone={tone(write !== undefined && opcode('WB') !== 'lw')} />
-          <Line d="M 1060 290 H 1090 V 446 H 312 V 318 H 330" tone={tone(write !== undefined)} />
+          <Line d="M 992 274 H 1034" span={[0, 0.3]} tone={tone(opcode('WB') === 'lw')} />
+          <Line
+            d="M 992 306 H 1034"
+            span={[0, 0.3]}
+            tone={tone(write !== undefined && opcode('WB') !== 'lw')}
+          />
+          <Line
+            d="M 1060 290 H 1090 V 446 H 312 V 318 H 330"
+            span={[0.3, 1]}
+            tone={tone(write !== undefined)}
+          />
           <Mux x={1036} y={252} h={76} stage="WB" active={write !== undefined} />
           <Label
             x={640}
@@ -583,6 +657,7 @@ export const StageDiagram = memo(function StageDiagram({
           {fromMem.length > 0 ? <ForwardLine events={fromMem} /> : null}
         </svg>
       </div>
+      <SignalProgress diagram={svg} cycle={snapshot.cycle} durationMs={pace.ms} />
       <ul className="text-foreground mt-3 flex flex-wrap gap-x-8 gap-y-2 px-1 text-sm font-medium">
         {LEGEND.map(({ text, color, width }) => (
           <li key={text} className="flex items-center gap-2.5">
@@ -600,6 +675,6 @@ export const StageDiagram = memo(function StageDiagram({
           flush
         </li>
       </ul>
-    </CycleContext>
+    </PaceContext>
   );
 });

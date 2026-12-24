@@ -3,6 +3,7 @@ import { useState, type ReactNode } from 'react';
 import { NavLink } from 'react-router';
 
 import { SessionStatusBadge } from '@/components/common/StatusBadge';
+import { ThemeToggle } from '@/components/layout/ThemeToggle';
 import { NAV_ITEMS } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
 import { useSimulation } from '@/state/hooks';
@@ -19,7 +20,7 @@ function Logo() {
           strokeLinecap="round"
         />
         <rect x="6" y="6" width="28" height="28" rx="6" className="fill-primary" />
-        <rect x="8.5" y="8.5" width="23" height="23" rx="3" fill="#fff" />
+        <rect x="8.5" y="8.5" width="23" height="23" rx="3" className="fill-surface" />
         <rect x="10" y="10.00" width="8" height="3.4" rx="1.2" className="fill-stage-if" />
         <rect x="13" y="14.15" width="8" height="3.4" rx="1.2" className="fill-stage-id" />
         <rect x="16" y="18.30" width="8" height="3.4" rx="1.2" className="fill-stage-ex" />
@@ -130,7 +131,10 @@ export function PageHeader({
         </h1>
         {description ? <p className="text-muted mt-1 max-w-3xl text-sm">{description}</p> : null}
       </div>
-      {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+      <div className="ml-auto flex flex-wrap items-center gap-2">
+        {actions}
+        <ThemeToggle />
+      </div>
     </div>
   );
 }

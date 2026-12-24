@@ -63,13 +63,15 @@ export const editorTheme = EditorView.theme(
       border: 'none',
       borderRight: '1px solid var(--color-border)',
     },
-    '.cm-activeLine': { backgroundColor: 'rgb(11 101 93 / 0.06)' },
+    '.cm-activeLine': {
+      backgroundColor: 'color-mix(in srgb, var(--color-primary) 6%, transparent)',
+    },
     '.cm-activeLineGutter': {
-      backgroundColor: 'rgb(11 101 93 / 0.12)',
+      backgroundColor: 'color-mix(in srgb, var(--color-primary) 12%, transparent)',
       color: 'var(--color-foreground)',
     },
     '.cm-selectionBackground, &.cm-focused .cm-selectionBackground, ::selection': {
-      backgroundColor: 'rgb(11 101 93 / 0.22)',
+      backgroundColor: 'color-mix(in srgb, var(--color-primary) 22%, transparent)',
     },
     '.cm-cursor': { borderLeftColor: 'var(--color-primary)' },
     '.cm-lintRange-error': {

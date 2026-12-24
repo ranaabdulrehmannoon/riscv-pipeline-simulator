@@ -137,7 +137,12 @@ export function SimulatorPage() {
           />
           <div className="p-3">
             {displayedSnapshot ? (
-              <StageDiagram snapshot={displayedSnapshot} forwarding={config.forwarding} />
+              <StageDiagram
+                snapshot={displayedSnapshot}
+                forwarding={config.forwarding}
+                // While playing, the signals must arrive before the next cycle.
+                {...(session.playing ? { signalMs: Math.min(3000, session.speedMs * 0.85) } : {})}
+              />
             ) : (
               <LoadingState label={`Loading cycle ${String(displayedCycle)}…`} />
             )}
@@ -152,7 +157,7 @@ export function SimulatorPage() {
           <Panel className="min-w-0 self-start">
             <PanelHeader
               title="Pipeline diagram"
-              description="One row per instruction, one column per clock cycle (CC). Brown = stall. Crossed out = ghost instruction from the wrong path, flushed."
+              description="One row per instruction, one column per clock cycle (CC). Brown (orange in dark mode) = stall. Crossed out = ghost instruction from the wrong path, flushed."
             />
             {session.timeline ? (
               <PipelineTimeline

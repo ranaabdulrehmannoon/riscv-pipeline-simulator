@@ -67,6 +67,34 @@ describe('navigation', () => {
     expect(await screen.findByRole('img', { name: /Pipeline at cycle/ })).toBeInTheDocument();
   });
 
+  it('switches to dark mode, remembers it, and has the switch on every screen', async () => {
+    installFakeBackend();
+    const { user } = renderApp('/');
+
+    await user.click(screen.getByRole('button', { name: 'Dark mode' }));
+    expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
+    expect(window.localStorage.getItem('riscv-sim.theme')).toBe('dark');
+
+    const nav = screen.getByRole('navigation', { name: 'Main' });
+    for (const name of [
+      'Assembly Editor',
+      'Pipeline Simulator',
+      'Branch Prediction Lab',
+      'Performance Analytics',
+      'Performance Comparison',
+    ]) {
+      await user.click(within(nav).getByRole('link', { name }));
+      await screen.findByRole('heading', { level: 1, name }, { timeout: 10_000 });
+      expect(screen.getByRole('button', { name: 'Dark mode' })).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+    }
+
+    await user.click(screen.getByRole('button', { name: 'Dark mode' }));
+    expect(document.documentElement).toHaveAttribute('data-theme', 'light');
+  }, 30_000);
+
   it('dashboard shows no metrics until a simulation exists', () => {
     installFakeBackend();
     renderApp('/');

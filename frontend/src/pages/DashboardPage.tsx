@@ -64,10 +64,10 @@ function QuickLink({
     <Link
       to={to}
       style={{ '--accent': color } as CSSProperties}
-      className="card group flex flex-col gap-2 rounded-xl p-4 transition duration-150 hover:-translate-y-1 hover:border-(--accent) hover:bg-[color-mix(in_srgb,var(--accent)_9%,white)] hover:shadow-lg hover:ring-1 hover:ring-(--accent) focus-visible:border-(--accent) active:translate-y-0 active:shadow-sm motion-reduce:transform-none"
+      className="card group flex flex-col gap-2 rounded-xl p-4 transition duration-150 hover:-translate-y-1 hover:border-(--accent) hover:bg-[color-mix(in_srgb,var(--accent)_9%,var(--color-surface))] hover:shadow-lg hover:ring-1 hover:ring-(--accent) focus-visible:border-(--accent) active:translate-y-0 active:shadow-sm motion-reduce:transform-none"
     >
       <div className="mb-1 flex items-center justify-between">
-        <span className="flex size-11 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--accent)_12%,white)] text-(--accent) transition-colors duration-150 group-hover:bg-(--accent) group-hover:text-white [&_svg]:size-6">
+        <span className="flex size-11 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--accent)_12%,var(--color-surface))] text-(--accent) transition-colors duration-150 group-hover:bg-(--accent) group-hover:text-on-accent [&_svg]:size-6">
           {icon}
         </span>
         <ArrowRight
