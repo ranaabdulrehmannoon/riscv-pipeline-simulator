@@ -174,9 +174,12 @@ describe('workflow integration', () => {
     await user.click(
       await screen.findByRole('button', { name: /Start simulation/ }, { timeout: 10_000 }),
     );
-    expect(await screen.findByTestId('explanation-quiet')).toHaveTextContent(
+    await user.click(await screen.findByRole('button', { name: 'Explanation' }));
+    expect(screen.getByRole('dialog', { name: 'What is happening in cycle 0?' })).toHaveTextContent(
       'The pipeline is empty',
     );
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
 
     for (let i = 0; i < 4; i += 1) {
       await user.click(screen.getByRole('button', { name: 'Next' }));
@@ -184,6 +187,7 @@ describe('workflow integration', () => {
     }
 
     const stall = fixtures.steps[3]!.state.snapshot.events.find((e) => e.type === 'stall');
+    await user.click(screen.getByRole('button', { name: 'Explanation' }));
     const panel = screen.getByRole('list', { name: 'Cycle explanations' });
     expect(within(panel).getByText(/^Why is ".+" waiting\?$/)).toBeInTheDocument();
     expect(within(panel).getByText(stall?.explanation ?? '')).toBeInTheDocument();
@@ -225,7 +229,6 @@ describe('workflow integration', () => {
 
     await screen.findByRole('img', { name: /Pipeline at cycle 0/ });
     expect(screen.queryByText('Final registers and memory are correct')).toBeNull();
-    expect(screen.getByTestId('explanation-quiet')).toBeInTheDocument();
     expect(screen.getByText(/start the diagram/)).toBeInTheDocument();
     expect(
       screen

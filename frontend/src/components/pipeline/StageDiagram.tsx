@@ -19,7 +19,7 @@ import {
 import type { EventOf, Snapshot, StageName, StageView } from '@/api/schemas';
 import { hexAddress, toSigned32 } from '@/lib/format';
 
-import { SignalProgress } from './SignalProgress';
+import { useSignalClock } from './useSignalClock';
 
 const WIDTH = 1180;
 const HEIGHT = 492;
@@ -69,14 +69,14 @@ const LINE_COLOR: Record<LineTone, string> = {
   control: 'var(--color-accent-blue)',
 };
 
-/** The cycle on screen and its pace: a new cycle replays the animation of every line in use. */
-const PaceContext = createContext({ cycle: 0, ms: SIGNAL_MS });
+/** One run of the signals: a new run (next cycle, or Replay) redraws every line in use. */
+const RunContext = createContext({ id: '', ms: SIGNAL_MS });
 
 /** The part of the cycle in which a signal travels: 0 is the start, 1 is the end. */
 type Span = readonly [start: number, end: number];
 
 function Line({ d, tone, span = [0, 1] }: { d: string; tone: LineTone; span?: Span }) {
-  const { cycle, ms } = useContext(PaceContext);
+  const { id, ms } = useContext(RunContext);
   if (tone === 'idle') {
     return (
       <path
@@ -103,7 +103,7 @@ function Line({ d, tone, span = [0, 1] }: { d: string; tone: LineTone; span?: Sp
     strokeLinejoin: 'round',
   } as const;
   return (
-    <g key={cycle}>
+    <g key={id}>
       {/* The empty track, which fills as the signal travels along it. */}
       <path {...stroke} strokeOpacity={0.22} />
       <path
@@ -333,17 +333,22 @@ export const StageDiagram = memo(function StageDiagram({
   snapshot,
   forwarding = true,
   signalMs = SIGNAL_MS,
+  replay = 0,
 }: {
   snapshot: Snapshot;
   /** With forwarding off there is no Forwarding unit to draw. */
   forwarding?: boolean;
   /** How long the signals take to travel through a stage. */
   signalMs?: number;
+  /** Change this number to show the signals of the same cycle again. */
+  replay?: number;
 }) {
   const svg = useRef<SVGSVGElement>(null);
-  // Kept for the whole cycle: a new playback speed must not make running signals jump.
-  const [pace, setPace] = useState({ cycle: snapshot.cycle, ms: signalMs });
-  if (pace.cycle !== snapshot.cycle) setPace({ cycle: snapshot.cycle, ms: signalMs });
+  // Kept for the whole run: a new playback speed must not make running signals jump.
+  const id = `${String(snapshot.cycle)}-${String(replay)}`;
+  const [run, setRun] = useState({ id, ms: signalMs });
+  if (run.id !== id) setRun({ id, ms: signalMs });
+  useSignalClock(svg, run.id, run.ms);
 
   const at = Object.fromEntries(snapshot.stages.map((v) => [v.stage, v])) as Record<
     StageName,
@@ -373,7 +378,7 @@ export const StageDiagram = memo(function StageDiagram({
     .join('; ');
 
   return (
-    <PaceContext value={pace}>
+    <RunContext value={run}>
       <div className="scrollbar-thin overflow-x-auto">
         <svg
           ref={svg}
@@ -657,7 +662,6 @@ export const StageDiagram = memo(function StageDiagram({
           {fromMem.length > 0 ? <ForwardLine events={fromMem} /> : null}
         </svg>
       </div>
-      <SignalProgress diagram={svg} cycle={snapshot.cycle} durationMs={pace.ms} />
       <ul className="text-foreground mt-3 flex flex-wrap gap-x-8 gap-y-2 px-1 text-sm font-medium">
         {LEGEND.map(({ text, color, width }) => (
           <li key={text} className="flex items-center gap-2.5">
@@ -675,6 +679,6 @@ export const StageDiagram = memo(function StageDiagram({
           flush
         </li>
       </ul>
-    </PaceContext>
+    </RunContext>
   );
 });

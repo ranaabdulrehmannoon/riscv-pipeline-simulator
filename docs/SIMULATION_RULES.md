@@ -229,7 +229,7 @@ The `forward` explanation names the source pipeline register and the destination
 "from the EX/MEM pipeline register into the branch comparator in ID (path EX/MEM→ID)". It also
 says that the producer has not written the value back yet.
 
-In the UI, the simulator's "What is happening in cycle N?" panel (`frontend/src/lib/explanations.ts`)
+In the UI, the simulator's "What is happening in cycle N?" popup (`frontend/src/lib/explanations.ts`)
 groups the displayed snapshot's events by topic: stall, hazard, forward, prediction, outcome,
 flush, fault, retire and halt. Each topic becomes a question, for example "Why is `lw x2, 0(x1)`
 waiting?", and the answers are these engine explanations verbatim. A hazard that already

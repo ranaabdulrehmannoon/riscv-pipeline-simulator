@@ -94,20 +94,27 @@ test('simulator: step, step instruction, run to end, rewind, history and reset',
   await expect(cycleLabel(page)).toHaveText('cycle 0 / 0');
 });
 
-test('datapath: signals can be held, moved and shown again', async ({ page }) => {
+test('datapath: Replay shows the signals again, Explanation opens a popup', async ({ page }) => {
   await runExample(page, 'Load-use hazard');
+  const replay = page.getByRole('button', { name: 'Replay' });
+  await expect(replay).toBeDisabled(); // nothing moves in cycle 0
   await page.getByRole('button', { name: 'Next', exact: true }).click();
-  await expect(page.getByRole('img', { name: /Pipeline at cycle 1/ })).toBeVisible();
 
-  const progress = page.getByRole('slider', { name: 'Signal progress in this cycle' });
-  await progress.fill('40'); // moving the slider holds the signals there
-  await expect(page.getByRole('button', { name: 'Continue signals' })).toBeVisible();
-  await expect(progress).toHaveValue('40');
+  const diagram = page.getByRole('img', { name: /Pipeline at cycle 1/ });
+  const progress = () =>
+    diagram.evaluate((svg) =>
+      Math.max(...svg.getAnimations({ subtree: true }).map((a) => Number(a.currentTime))),
+    );
+  await expect.poll(progress).toBe(3000); // all signals have arrived
+  await replay.click();
+  expect(await progress()).toBeLessThan(3000);
+  await expect.poll(progress).toBe(3000);
 
-  await page.getByRole('button', { name: 'Continue signals' }).click();
-  await expect(progress).toHaveValue('100');
-  await page.getByRole('button', { name: 'Show signals again' }).click();
-  await expect(page.getByRole('button', { name: 'Hold signals' })).toBeVisible();
+  await page.getByRole('button', { name: 'Explanation' }).click();
+  const popup = page.getByRole('dialog', { name: 'What is happening in cycle 1?' });
+  await expect(popup).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(popup).toBeHidden();
 });
 
 test('simulator: play requests cycles until paused', async ({ page }) => {
@@ -115,7 +122,7 @@ test('simulator: play requests cycles until paused', async ({ page }) => {
 
   await page.locator('button[role="combobox"][aria-label="Playback speed"]').click();
   await page.getByRole('option', { name: 'Fast' }).click();
-  await page.getByRole('button', { name: 'Play' }).click();
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
   await expect(cycleLabel(page)).toHaveText(/cycle ([3-9]|\d\d) \//, { timeout: 10_000 });
   await page.getByRole('button', { name: 'Pause' }).click();
   const paused = await cycleLabel(page).textContent();

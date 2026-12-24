@@ -65,8 +65,10 @@ test('write, validate, configure, run, inspect, rewind, compare and analyse', as
   await expect(page.locator('p[aria-live="polite"]')).toHaveText('cycle 8 / 8');
   const atEight = await backendState(request, id);
   expect(atEight.cycle).toBe(8);
+  await page.getByRole('button', { name: 'Explanation' }).click();
   const explanations = page.getByRole('list', { name: 'Cycle explanations' });
   await expect(explanations).toBeVisible();
+  await page.getByRole('button', { name: 'Close' }).click();
 
   // 8-9. run to the end; predictions, mispredictions and recovery are recorded
   await page.getByRole('button', { name: 'Run to end' }).click();
@@ -82,7 +84,9 @@ test('write, validate, configure, run, inspect, rewind, compare and analyse', as
   const wrong = history.branches.find((b) => b.correct === false)?.cycle ?? 0;
   await page.getByRole('button', { name: `View cycle ${wrong}`, exact: true }).click();
   await expect(page.getByTestId('flush-bracket')).toBeVisible();
+  await page.getByRole('button', { name: 'Explanation' }).click();
   await expect(page.getByTestId('explanation-flush')).toContainText('What is flushed?');
+  await page.getByRole('button', { name: 'Close' }).click();
 
   // 10. rewind to an earlier cycle: the UI and the backend agree, and continuing
   //     reproduces exactly the same final result
@@ -193,7 +197,9 @@ test('a new simulation with a different configuration starts clean', async ({ pa
   await expect(page.locator('p[aria-live="polite"]')).toHaveText('cycle 0 / 0');
   expect(secondId).not.toBe(firstId);
   await expect(page.getByText(/forwarding on · Always Taken/)).toBeVisible();
+  await page.getByRole('button', { name: 'Explanation' }).click();
   await expect(page.getByTestId('explanation-quiet')).toBeVisible();
+  await page.getByRole('button', { name: 'Close' }).click();
   await expect(page.getByTestId('register-x2')).toContainText('0x00000000');
   const old = await page.request.get(`${API}/simulations/${firstId}/state`);
   expect(old.status()).toBe(404); // the previous session was released

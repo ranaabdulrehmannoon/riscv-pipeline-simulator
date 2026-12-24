@@ -94,7 +94,11 @@ describe('StageDiagram', () => {
     expect(before).not.toBeNull();
 
     rerender(<StageDiagram snapshot={at(4)} />);
-    expect(container.querySelector('.signal-line')).not.toBe(before);
+    const next = container.querySelector('.signal-line');
+    expect(next).not.toBe(before);
+
+    rerender(<StageDiagram snapshot={at(4)} replay={1} />);
+    expect(container.querySelector('.signal-line')).not.toBe(next);
   });
 
   it('has no forwarding arrows when nothing is forwarded', () => {

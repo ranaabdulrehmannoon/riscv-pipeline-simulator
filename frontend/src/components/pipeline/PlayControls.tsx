@@ -1,5 +1,6 @@
-/** The two main buttons, next to the datapath: Next (one cycle) and Play (automatic). */
-import { Pause, Play, StepForward } from 'lucide-react';
+/** The buttons of the datapath: Next, Play, Replay, the explanation, and the playback speed. */
+import { Pause, Play, RotateCcw, StepForward } from 'lucide-react';
+import type { ReactNode } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
@@ -14,7 +15,14 @@ const SPEED_LABELS: Record<(typeof SPEEDS_MS)[number], string> = {
   700: 'Fast',
 };
 
-export function PlayControls() {
+export function PlayControls({
+  onReplay,
+  explanation,
+}: {
+  /** Show the signals of the displayed cycle again. */
+  onReplay: () => void;
+  explanation: ReactNode;
+}) {
   const sim = useSimulation();
   const { session, displayedCycle, isHistory } = sim;
   const { live, playing } = session;
@@ -36,16 +44,24 @@ export function PlayControls() {
         </Button>
       </Tooltip>
       {playing ? (
-        <Button onClick={sim.pause}>
+        <Button className="w-24" onClick={sim.pause}>
           <Pause aria-hidden /> Pause
         </Button>
       ) : (
         <Tooltip content="Move forward automatically, one cycle after the other">
-          <Button onClick={sim.play} disabled={busy || live.finished}>
+          <Button className="w-24" onClick={sim.play} disabled={busy || live.finished}>
             <Play aria-hidden /> Play
           </Button>
         </Tooltip>
       )}
+      <Tooltip content="Show the signals of this cycle again">
+        {/* Before the first cycle there are no signals. */}
+        <Button onClick={onReplay} disabled={playing || displayedCycle === 0}>
+          <RotateCcw aria-hidden /> Replay
+        </Button>
+      </Tooltip>
+      {explanation}
+      <span className="bg-border mx-1 hidden h-6 w-px sm:block" aria-hidden />
       <Select
         label="Playback speed"
         className="w-32"

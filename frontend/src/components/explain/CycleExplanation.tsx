@@ -1,8 +1,9 @@
-import { CircleHelp } from 'lucide-react';
+import { CircleHelp, Lightbulb } from 'lucide-react';
 
 import type { Snapshot } from '@/api/schemas';
 import { Badge, type BadgeTone } from '@/components/ui/badge';
-import { Panel, PanelHeader } from '@/components/ui/panel';
+import { Button } from '@/components/ui/button';
+import { Dialog } from '@/components/ui/dialog';
 import { explainCycle, type CycleQuestion } from '@/lib/explanations';
 
 const TOPIC: Record<CycleQuestion['topic'], { label: string; tone: BadgeTone }> = {
@@ -17,7 +18,7 @@ const TOPIC: Record<CycleQuestion['topic'], { label: string; tone: BadgeTone }> 
   halt: { label: 'finished', tone: 'success' },
 };
 
-/** "What is happening in this cycle?" answered with the engine's own explanations. */
+/** A button that opens "What is happening in this cycle?", answered with the engine's own explanations. */
 export function CycleExplanation({
   snapshot,
   texts,
@@ -27,10 +28,16 @@ export function CycleExplanation({
 }) {
   const questions = explainCycle(snapshot, texts);
   return (
-    <Panel>
-      <PanelHeader title={`What is happening in cycle ${snapshot.cycle}?`} />
+    <Dialog
+      title={`What is happening in cycle ${snapshot.cycle}?`}
+      trigger={
+        <Button>
+          <Lightbulb className="text-warning" aria-hidden /> Explanation
+        </Button>
+      }
+    >
       {questions.length === 0 ? (
-        <p className="text-muted px-4 py-3 text-sm" data-testid="explanation-quiet">
+        <p className="text-muted px-4 py-5 text-sm" data-testid="explanation-quiet">
           {snapshot.cycle === 0
             ? 'The pipeline is empty. Press "Next" to fetch the first instruction.'
             : 'Nothing special: every instruction just moves to its next stage.'}
@@ -55,6 +62,6 @@ export function CycleExplanation({
           ))}
         </ul>
       )}
-    </Panel>
+    </Dialog>
   );
 }

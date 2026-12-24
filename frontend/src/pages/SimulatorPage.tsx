@@ -1,5 +1,5 @@
 import { Activity, BarChart3, Cpu, FileCode2, Play } from 'lucide-react';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 
 import { EmptyState, ErrorBanner, LoadingState } from '@/components/common/Feedback';
@@ -31,6 +31,7 @@ export function SimulatorPage() {
     },
     [viewCycle],
   );
+  const [replay, setReplay] = useState(0);
   const timeline = session.timeline;
   const instructionTexts = useMemo(
     () => new Map((timeline?.instructions ?? []).map((entry) => [entry.seq, entry.text])),
@@ -128,7 +129,18 @@ export function SimulatorPage() {
         <Panel>
           <PanelHeader
             title="Datapath"
-            actions={<PlayControls />}
+            actions={
+              <PlayControls
+                onReplay={() => {
+                  setReplay((count) => count + 1);
+                }}
+                explanation={
+                  displayedSnapshot ? (
+                    <CycleExplanation snapshot={displayedSnapshot} texts={instructionTexts} />
+                  ) : null
+                }
+              />
+            }
             description={
               sim.isHistory
                 ? `You are looking back at cycle ${String(displayedCycle)} (the run is at cycle ${live.cycle})`
@@ -140,6 +152,7 @@ export function SimulatorPage() {
               <StageDiagram
                 snapshot={displayedSnapshot}
                 forwarding={config.forwarding}
+                replay={replay}
                 // While playing, the signals must arrive before the next cycle.
                 {...(session.playing ? { signalMs: Math.min(3000, session.speedMs * 0.85) } : {})}
               />
@@ -148,10 +161,6 @@ export function SimulatorPage() {
             )}
           </div>
         </Panel>
-
-        {displayedSnapshot ? (
-          <CycleExplanation snapshot={displayedSnapshot} texts={instructionTexts} />
-        ) : null}
 
         <div className="grid gap-4 2xl:grid-cols-[minmax(0,1fr)_24rem]">
           <Panel className="min-w-0 self-start">
