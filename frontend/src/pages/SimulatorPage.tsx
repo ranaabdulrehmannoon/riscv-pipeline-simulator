@@ -102,17 +102,17 @@ export function SimulatorPage() {
         }
         actions={
           <>
-            <Button asChild variant="ghost">
+            <Button asChild>
               <Link to="/editor">
                 <FileCode2 aria-hidden /> Edit program
               </Link>
             </Button>
-            <Button asChild variant="ghost">
+            <Button asChild>
               <Link to="/analytics">
                 <Activity aria-hidden /> Results
               </Link>
             </Button>
-            <Button asChild variant="ghost">
+            <Button asChild>
               <Link to="/compare">
                 <BarChart3 aria-hidden /> Compare
               </Link>
